@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Launch Machine, LLC
 // The "My log" screen: a two-week chart, the main feelings, and any timing patterns.
 // Kept simple on purpose: one card of chart, a few short lines, and the file buttons.
 

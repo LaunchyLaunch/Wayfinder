@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+   Copyright (c) 2026 Launch Machine, LLC */
 /* Wayfinder styles.
    Everything scales with the screen: layout uses shares (%, fr, rem for text).
    The only fixed numbers are a touch-target floor and a maximum page width so

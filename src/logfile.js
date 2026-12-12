@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Launch Machine, LLC
 // Where the log lives while the page is open, and how it reaches the person's device.
 //
 // The log is a file the PERSON keeps. Wayfinder has no server and sends nothing

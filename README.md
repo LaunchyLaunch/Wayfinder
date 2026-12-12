@@ -78,7 +78,8 @@ Everything is bundled with the page, so looking a word up sends nothing anywhere
 
 ## License
 
-- Code: MIT (`LICENSE`).
+- Code: GNU AGPL-3.0-or-later (`LICENSE`), copyright (c) 2026 Launch Machine, LLC. If you run a
+  modified version as a web service, the AGPL requires you to offer your users its source code.
 - Word catalogue (`data/feelings.js`), "how it feels" lines (`data/feels.js`) and written
   text: CC BY 4.0 (`LICENSE-CONTENT`).
 - Definitions (`data/definitions.js`): from [Wiktionary](https://en.wiktionary.org),

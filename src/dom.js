@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Launch Machine, LLC
 // Tiny helpers for building page pieces, shared by the step screens and the log screen.
 
 const WayfinderDom = (function () {

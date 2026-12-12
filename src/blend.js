@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Launch Machine, LLC
 // Wayfinder blend logic. Pure functions: no page, no storage, easy to test.
 //
 // Idea: every feeling word is a point described by how much it belongs to each

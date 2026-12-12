@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Launch Machine, LLC
 // Wayfinder page code: draws each step and handles the buttons.
 // The matching maths lives in blend.js; the words live in data/feelings.js.
 

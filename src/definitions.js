@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Launch Machine, LLC
 // Press-and-hold definitions.
 // Press and hold any word (or focus it and press "?") to open a card with:
 //   1. the real definition (from Wiktionary, stored in data/definitions.js),

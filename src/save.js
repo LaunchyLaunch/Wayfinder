@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Launch Machine, LLC
 // Wayfinder saving: turns a result into a text file or a picture and hands it to
 // the person. A web page cannot write to a chosen folder, so we use the two ways
 // that work on every OS:

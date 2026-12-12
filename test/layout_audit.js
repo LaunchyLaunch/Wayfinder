@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Launch Machine, LLC
 // Layout audit, run inside a page served by the project's own server (same origin as /index.html).
 // For each phone/tablet/desktop width and for normal and doubled text it opens every screen in an
 // iframe and reports: sideways scrolling, elements outside the frame, buttons that overlap,

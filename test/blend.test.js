@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Launch Machine, LLC
 // Run with: node test/blend.test.js
 // Self-check for the data file and the blend logic.
 

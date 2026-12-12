@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Launch Machine, LLC
 // Wayfinder log logic. Pure functions: no page, no files, easy to test.
 //
 // The log is a plain CSV text file the person keeps on their own device:
