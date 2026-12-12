@@ -55,10 +55,15 @@ function dotProduct(a, b) {
 // --- Blends ----------------------------------------------------------------
 
 // A core feeling is a point that is 100% that core and nothing else.
-function coreAsItem(coreIndex, coreCount) {
+// valence and arousal default to neutral when a caller has no core data.
+function coreAsItem(coreIndex, coreCount, valence, arousal) {
   const vector = new Array(coreCount).fill(0);
   vector[coreIndex] = 1;
-  return { vector: vector, valence: 0, arousal: 1 };
+  return {
+    vector: vector,
+    valence: valence === undefined ? 0 : valence,
+    arousal: arousal === undefined ? 1 : arousal,
+  };
 }
 
 // items: the 1-3 things picked on this layer (cores or words).
@@ -78,7 +83,12 @@ function makeBlend(items, previousBlend) {
     valence = (valence + previousBlend.valence * PATH_CARRY) / (1 + PATH_CARRY);
     arousal = (arousal + previousBlend.arousal * PATH_CARRY) / (1 + PATH_CARRY);
   }
-  return { vector: toUnitVector(sum), valence: valence, arousal: arousal };
+  // With several picks, also keep each pick's own branch (each still carrying the path).
+  // Without this a blend of love + fear shows only fear words and love can never be chosen.
+  const parts = items.length > 1
+    ? items.map(function (item) { return makeBlend([item], previousBlend); })
+    : [];
+  return { vector: toUnitVector(sum), valence: valence, arousal: arousal, parts: parts };
 }
 
 function closeness(word, blend) {
@@ -88,13 +98,30 @@ function closeness(word, blend) {
   return coreMatch - VALENCE_PENALTY * valenceGap - AROUSAL_PENALTY * arousalGap;
 }
 
-// All words of one layer, nearest first.
-function rankLayer(feelings, depth, blend) {
+function rankAgainst(feelings, depth, blend) {
   return feelings
     .filter(function (word) { return word.depth === depth; })
     .map(function (word) { return { word: word, score: closeness(word, blend) }; })
     .sort(function (a, b) { return b.score - a.score; })
     .map(function (entry) { return entry.word; });
+}
+
+// All words of one layer, best first. After a multi-pick the page rotates between the
+// combined blend (so in-between words like "bittersweet" get early slots) and each
+// individual pick, so every feeling the person chose is represented on the page.
+function rankLayer(feelings, depth, blend) {
+  const combined = rankAgainst(feelings, depth, blend);
+  if (!blend.parts || blend.parts.length === 0) { return combined; }
+  const lists = [combined].concat(blend.parts.map(function (part) { return rankAgainst(feelings, depth, part); }));
+  const merged = [];
+  const seen = new Set();
+  for (let place = 0; place < combined.length; place++) {
+    lists.forEach(function (list) {
+      const word = list[place];
+      if (!seen.has(word)) { seen.add(word); merged.push(word); }
+    });
+  }
+  return merged;
 }
 
 // The two strongest cores of a word, for the text labels under each chip

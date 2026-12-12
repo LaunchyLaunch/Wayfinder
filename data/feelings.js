@@ -13,15 +13,17 @@
 // To add a word, add one row. Keep rows sorted by depth, then roughly by core.
 // Words written fresh for this project; no published wheel was copied.
 
+// valence (-2 unpleasant ... 2 pleasant) and arousal (0 low energy ... 2 high) use the same
+// scales as the words below, so a blend like joy + sadness averages out to "mixed".
 const CORE_FEELINGS = [
-  { id: 'joy',      label: 'Joy',      color: '#F2B705', hint: 'happy, bright, glad' },
-  { id: 'love',     label: 'Love',     color: '#E05A8A', hint: 'warm, close, caring' },
-  { id: 'peace',    label: 'Peace',    color: '#3FA7A0', hint: 'calm, safe, at ease' },
-  { id: 'sadness',  label: 'Sadness',  color: '#3B6FB6', hint: 'low, hurt, missing something' },
-  { id: 'anger',    label: 'Anger',    color: '#D64545', hint: 'irritated, wronged, fired up' },
-  { id: 'fear',     label: 'Fear',     color: '#7B57B8', hint: 'worried, tense, threatened' },
-  { id: 'shame',    label: 'Shame',    color: '#8A6A4F', hint: 'not good enough, exposed, at fault' },
-  { id: 'surprise', label: 'Surprise', color: '#F28C28', hint: 'startled, curious, thrown off' },
+  { id: 'joy',      label: 'Joy',      color: '#F2B705', valence: 2,  arousal: 1, hint: 'happy, bright, glad' },
+  { id: 'love',     label: 'Love',     color: '#E05A8A', valence: 2,  arousal: 1, hint: 'warm, close, caring' },
+  { id: 'peace',    label: 'Peace',    color: '#3FA7A0', valence: 1,  arousal: 0, hint: 'calm, safe, at ease' },
+  { id: 'sadness',  label: 'Sadness',  color: '#3B6FB6', valence: -2, arousal: 0, hint: 'low, hurt, missing something' },
+  { id: 'anger',    label: 'Anger',    color: '#D64545', valence: -2, arousal: 2, hint: 'irritated, wronged, fired up' },
+  { id: 'fear',     label: 'Fear',     color: '#7B57B8', valence: -2, arousal: 2, hint: 'worried, tense, threatened' },
+  { id: 'shame',    label: 'Shame',    color: '#8A6A4F', valence: -2, arousal: 1, hint: 'not good enough, exposed, at fault' },
+  { id: 'surprise', label: 'Surprise', color: '#F28C28', valence: 0,  arousal: 2, hint: 'startled, curious, thrown off' },
 ];
 
 const FEELINGS_CSV = `

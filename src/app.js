@@ -143,7 +143,7 @@
   function itemsForThisLayer() {
     if (state.layer === 1) {
       return CORE_FEELINGS.map(function (core, index) {
-        const item = Blend.coreAsItem(index, CORE_FEELINGS.length);
+        const item = Blend.coreAsItem(index, CORE_FEELINGS.length, core.valence, core.arousal);
         item.label = core.label;
         item.hint = core.hint;
         return item;

@@ -13,7 +13,11 @@ const coreIds = data.CORE_FEELINGS.map(function (core) { return core.id; });
 const feelings = Blend.parseFeelings(data.FEELINGS_CSV, coreIds);
 
 function topWords(depth, coreNames, count) {
-  const items = coreNames.map(function (name) { return Blend.coreAsItem(coreIds.indexOf(name), coreIds.length); });
+  const items = coreNames.map(function (name) {
+    const index = coreIds.indexOf(name);
+    const core = data.CORE_FEELINGS[index];
+    return Blend.coreAsItem(index, coreIds.length, core.valence, core.arousal);
+  });
   const blend = Blend.makeBlend(items, null);
   return Blend.rankLayer(feelings, depth, blend).slice(0, count).map(function (w) { return w.word; });
 }
@@ -41,6 +45,30 @@ assert(topWords(2, ['fear'], 4).includes('afraid') || topWords(2, ['fear'], 4).i
 const mixedTop = topWords(5, ['joy', 'sadness'], 4);
 assert(mixedTop.includes('bittersweet') || mixedTop.includes('nostalgic'),
   'joy + sadness should reach bittersweet/nostalgic, got ' + mixedTop.join(', '));
+
+// 4b. A page after a multi-pick offers words for EACH picked core, not just the dominant one.
+function firstPageCores(coreNames, depth) {
+  const items = coreNames.map(function (name) {
+    const index = coreIds.indexOf(name);
+    return Blend.coreAsItem(index, coreIds.length, data.CORE_FEELINGS[index].valence, data.CORE_FEELINGS[index].arousal);
+  });
+  const blend = Blend.makeBlend(items, null);
+  return Blend.rankLayer(feelings, depth, blend).slice(0, Blend.WORDS_PER_PAGE).map(function (word) {
+    return coreIds[word.vector.indexOf(Math.max.apply(null, word.vector))];
+  });
+}
+[['joy', 'sadness'], ['love', 'fear'], ['anger', 'peace'], ['sadness', 'anger', 'shame']].forEach(function (pair) {
+  [2, 3, 4].forEach(function (depth) {
+    const shown = firstPageCores(pair, depth);
+    pair.forEach(function (core) {
+      assert(shown.includes(core), pair.join('+') + ' layer ' + depth + ' page has no ' + core + ' word: ' + shown.join(','));
+    });
+  });
+});
+// The page lists each word once and holds every word of the layer in the end.
+const fullOrder = Blend.rankLayer(feelings, 3, Blend.makeBlend([Blend.coreAsItem(0, coreIds.length), Blend.coreAsItem(3, coreIds.length)], null));
+assert.strictEqual(new Set(fullOrder).size, fullOrder.length, 'no word listed twice');
+assert.strictEqual(fullOrder.length, feelings.filter(function (f) { return f.depth === 3; }).length, 'no word lost');
 
 // 5. Carrying the path keeps a deep layer on its branch.
 const first = Blend.makeBlend([Blend.coreAsItem(coreIds.indexOf('anger'), coreIds.length)], null);
