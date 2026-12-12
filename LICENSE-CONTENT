@@ -7,5 +7,9 @@ Licensed under the Creative Commons Attribution 4.0 International License
 commercially, as long as you give appropriate credit, link to the license, and
 say whether you made changes.
 
+Exception: data/definitions.js contains definitions taken from Wiktionary, which are
+licensed CC BY-SA 4.0 (ShareAlike). That one file stays under CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/
+
 Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
 Summary:         https://creativecommons.org/licenses/by/4.0/

@@ -64,6 +64,20 @@ feelings into categories is one useful arrangement, not the true structure of em
 Add a row to `data/feelings.js` and run the test. Words were written fresh for this
 project; please do not copy the wording or layout of published wheels.
 
+## Word meanings
+
+Press and hold any word (on a keyboard: focus it and press `?`) to open a card with the
+real dictionary definition, a short "how it feels" line, and a link to the source page.
+Everything is bundled with the page, so looking a word up sends nothing anywhere.
+
+- `data/definitions.js`: definitions from Wiktionary, each with its page link.
+- `data/feels.js`: the "how it feels" lines, written for this project.
+
 ## License
 
-Code: MIT (`LICENSE`). Word catalogue and written text: CC BY 4.0 (`LICENSE-CONTENT`).
+- Code: MIT (`LICENSE`).
+- Word catalogue (`data/feelings.js`), "how it feels" lines (`data/feels.js`) and written
+  text: CC BY 4.0 (`LICENSE-CONTENT`).
+- Definitions (`data/definitions.js`): from [Wiktionary](https://en.wiktionary.org),
+  CC BY-SA 4.0. That one file is ShareAlike; keep its license and the source link on each
+  entry if you reuse it.
