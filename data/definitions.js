@@ -1,5 +1,7 @@
 // Real dictionary definitions, one per word, each with a link to its source page.
 // Shape: "word": { text: "the definition", url: "https://..." }
+// A phrase with no dictionary entry of its own: "phrase": { parts: [ { word, text, url }, ... ] },
+// explained through the definitions of its separate words.
 //
 // SOURCE AND LICENSE: definitions are from Wiktionary (en.wiktionary.org), which is
 // licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Each entry links to
@@ -99,6 +101,8 @@ const FEELING_DEFINITIONS = {
   "cared for": { text: "(from \"care for\") (transitive) To attend to the needs of, especially in the manner of a nurse or personal aide.", url: "https://en.wiktionary.org/wiki/care_for#English" },
   "carefree": { text: "Without cares or worries; free of concern or worries; without difficulty.", url: "https://en.wiktionary.org/wiki/carefree#English" },
   "caring": { text: "(of a person) Kind, sensitive, or empathetic.", url: "https://en.wiktionary.org/wiki/caring#English" },
+  "caught off guard": { parts: [{"word":"off guard","text":"Not vigilant; unprepared; inattentive.","url":"https://en.wiktionary.org/wiki/off_guard#English"}] },
+  "cautiously hopeful": { parts: [{"word":"cautiously","text":"In a cautious manner.","url":"https://en.wiktionary.org/wiki/cautiously#English"},{"word":"hopeful","text":"Feeling hope","url":"https://en.wiktionary.org/wiki/hopeful#English"}] },
   "centered": { text: "(especially Canada, US) Emotionally stable, calm, serene; having a balanced mind.", url: "https://en.wiktionary.org/wiki/centered#English" },
   "chagrined": { text: "Feeling chagrin (at something); vexed; fretful.", url: "https://en.wiktionary.org/wiki/chagrined#English" },
   "charitable": { text: "Kind, generous.", url: "https://en.wiktionary.org/wiki/charitable#English" },
@@ -334,6 +338,9 @@ const FEELING_DEFINITIONS = {
   "lifeless": { text: "dull or lacking vitality", url: "https://en.wiktionary.org/wiki/lifeless#English" },
   "lightened": { text: "(from \"lighten\") (transitive) To alleviate; to reduce the burden of.", url: "https://en.wiktionary.org/wiki/lighten#English" },
   "lighthearted": { text: "Joyful, glad, taking pleasure in being alive; not depressed or sad.", url: "https://en.wiktionary.org/wiki/lighthearted#English" },
+  "like a burden": { parts: [{"word":"burden","text":"A cause of worry; that which is grievous, wearisome, or oppressive.","url":"https://en.wiktionary.org/wiki/burden#English"}] },
+  "like a failure": { parts: [{"word":"failure","text":"An object, person or endeavour in a state of failure, has failed at something or incapable of success.","url":"https://en.wiktionary.org/wiki/failure#English"}] },
+  "like a fraud": { parts: [{"word":"fraud","text":"A person who performs any such trick.","url":"https://en.wiktionary.org/wiki/fraud#English"}] },
   "liked": { text: "being viewed favorably; held in high regard", url: "https://en.wiktionary.org/wiki/liked#English" },
   "livid": { text: "(informal) So angry that one turns pale; very angry; furious; liverish.", url: "https://en.wiktionary.org/wiki/livid#English" },
   "loathing": { text: "Sense of revulsion, distaste, detestation, extreme hatred or dislike.", url: "https://en.wiktionary.org/wiki/loathing#English" },
@@ -357,6 +364,7 @@ const FEELING_DEFINITIONS = {
   "mirthful": { text: "Filled with mirth.", url: "https://en.wiktionary.org/wiki/mirthful#English" },
   "mischievous": { text: "Troublesome, cheeky, badly behaved, impish, naughty, disobedient; showing a fondness for causing trouble in a playful way and liking to have fun by playing harmless tricks on people or doing things they are not supposed to do.", url: "https://en.wiktionary.org/wiki/mischievous#English" },
   "miserable": { text: "In a state of misery: very sad, ill, or poor.", url: "https://en.wiktionary.org/wiki/miserable#English" },
+  "missing someone": { parts: [{"word":"miss","text":"(transitive) To become aware of the loss or absence of; to feel the want or need of, sometimes with regret; to feel sadness at the absence of somebody or something.","url":"https://en.wiktionary.org/wiki/miss#English"},{"word":"someone","text":"One or some person of unspecified or indefinite identity.","url":"https://en.wiktionary.org/wiki/someone#English"}] },
   "mistrustful": { text: "Having mistrust, lacking trust (in someone or something).", url: "https://en.wiktionary.org/wiki/mistrustful#English" },
   "misunderstood": { text: "Not viewed with sympathy and understanding despite warranting it.", url: "https://en.wiktionary.org/wiki/misunderstood#English" },
   "mocked": { text: "(from \"mock\") (transitive) To make fun of, especially by mimicking; to taunt.", url: "https://en.wiktionary.org/wiki/mock#English" },
@@ -369,6 +377,7 @@ const FEELING_DEFINITIONS = {
   "nauseated": { text: "Having a feeling of nausea.", url: "https://en.wiktionary.org/wiki/nauseated#English" },
   "needed": { text: "Necessary; being required.", url: "https://en.wiktionary.org/wiki/needed#English" },
   "nervous": { text: "Apprehensive, anxious, hesitant, worried.", url: "https://en.wiktionary.org/wiki/nervous#English" },
+  "nervously excited": { parts: [{"word":"nervously","text":"In a nervous manner; feeling or displaying nervousness.","url":"https://en.wiktionary.org/wiki/nervously#English"},{"word":"excited","text":"Having great enthusiasm, passion and energy.","url":"https://en.wiktionary.org/wiki/excited#English"}] },
   "nonplussed": { text: "Unsure how to act or respond; bewildered, perplexed.", url: "https://en.wiktionary.org/wiki/nonplussed#English" },
   "nostalgic": { text: "Of, having, or relating to nostalgia.", url: "https://en.wiktionary.org/wiki/nostalgic#English" },
   "numb": { text: "Emotionally unable to feel or respond in a normal way.", url: "https://en.wiktionary.org/wiki/numb#English" },
@@ -399,6 +408,7 @@ const FEELING_DEFINITIONS = {
   "petrified": { text: "Extremely afraid.", url: "https://en.wiktionary.org/wiki/petrified#English" },
   "placid": { text: "Calm and quiet; peaceful; tranquil.", url: "https://en.wiktionary.org/wiki/placid#English" },
   "playful": { text: "Enjoying play; sportive; prone to playing frequently, in the manner of a child or young pet (viz. puppy or kitten).", url: "https://en.wiktionary.org/wiki/playful#English" },
+  "pleasantly surprised": { parts: [{"word":"pleasantly","text":"In a pleasant manner; so as to achieve a pleasant result.","url":"https://en.wiktionary.org/wiki/pleasantly#English"},{"word":"surprised","text":"Caused to feel surprise, amazement or wonder, or showing an emotion due to an unexpected event.","url":"https://en.wiktionary.org/wiki/surprised#English"}] },
   "pleased": { text: "Happy, content.", url: "https://en.wiktionary.org/wiki/pleased#English" },
   "poignant": { text: "Evoking strong mental sensation, to the point of distress; emotionally moving.", url: "https://en.wiktionary.org/wiki/poignant#English" },
   "poised": { text: "Possessing poise, having self-confidence.", url: "https://en.wiktionary.org/wiki/poised#English" },

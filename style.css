@@ -158,6 +158,9 @@ body {
 .definition-word { margin: 0 0 0.5rem; font-size: 1.25rem; }
 .definition-label { margin: 0.5rem 0 0; color: var(--ink-soft); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .definition-text { margin: 0.15rem 0 0; }
+.definition-part-word { margin: 0.6rem 0 0; font-weight: 700; }
+.definition-part-word + .definition-text { margin-top: 0.1rem; }
+.definition-part-word ~ .definition-source { margin: 0.25rem 0 0; }
 .definition-source { display: block; margin: 0.75rem 0; color: var(--accent); font-size: 0.85rem; }
 
 .chip:focus-visible, .btn:focus-visible { outline: 0.2rem solid var(--accent); outline-offset: 0.15rem; }

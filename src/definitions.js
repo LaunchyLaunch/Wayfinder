@@ -40,6 +40,14 @@ const WayfinderDefinitions = (function () {
     parent.appendChild(element('p', 'definition-text', text));
   }
 
+  function sourceLink(url, label) {
+    const link = element('a', 'definition-source', label);
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer'; // do not tell the dictionary site which page we came from
+    return link;
+  }
+
   function show(wordKey) {
     if (!card) { buildCard(); }
     const key = wordKey.toLowerCase();
@@ -48,16 +56,22 @@ const WayfinderDefinitions = (function () {
 
     card.replaceChildren();
     card.appendChild(element('h3', 'definition-word', wordKey));
-    if (definition) { addLabeledText(card, 'Definition', definition.text); }
+    if (definition && definition.parts) {
+      // A phrase no dictionary lists: show what each of its words means, each with its own source.
+      card.appendChild(element('p', 'definition-label', 'Built from its words'));
+      definition.parts.forEach(function (part) {
+        card.appendChild(element('p', 'definition-part-word', part.word));
+        card.appendChild(element('p', 'definition-text', part.text));
+        card.appendChild(sourceLink(part.url, 'Definition of "' + part.word + '" from Wiktionary (CC BY-SA 4.0)'));
+      });
+    } else if (definition) {
+      addLabeledText(card, 'Definition', definition.text);
+    }
     if (feel) { addLabeledText(card, 'How it feels', feel); }
     if (!definition && !feel) { card.appendChild(element('p', 'definition-text', 'No definition saved for this word yet.')); }
 
-    if (definition) {
-      const link = element('a', 'definition-source', 'Definition from Wiktionary (CC BY-SA 4.0)');
-      link.href = definition.url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer'; // do not tell the dictionary site which page we came from
-      card.appendChild(link);
+    if (definition && !definition.parts) {
+      card.appendChild(sourceLink(definition.url, 'Definition from Wiktionary (CC BY-SA 4.0)'));
     }
     const close = element('button', 'btn btn-small', 'Close');
     close.type = 'button';

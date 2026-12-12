@@ -123,7 +123,12 @@ Object.keys(feelLines).forEach(function (key) { assert(catalogueKeys.includes(ke
 const definitionsSource = fs.readFileSync(path.join(__dirname, '..', 'data', 'definitions.js'), 'utf8');
 const definitions = new Function(definitionsSource + '; return FEELING_DEFINITIONS;')();
 Object.keys(definitions).forEach(function (key) {
-  assert(definitions[key].text && /^https:\/\//.test(definitions[key].url), 'definition needs text and a source link: ' + key);
+  // A phrase no dictionary lists carries `parts` instead: one text and source link per word.
+  const pieces = definitions[key].parts || [definitions[key]];
+  assert(pieces.length > 0, 'definition has no parts: ' + key);
+  pieces.forEach(function (piece) {
+    assert(piece.text && /^https:\/\//.test(piece.url), 'definition needs text and a source link: ' + key);
+  });
 });
 const withoutDefinition = catalogueKeys.filter(function (key) { return !definitions[key]; });
 console.log('definitions: ' + (catalogueKeys.length - withoutDefinition.length) + ' of ' + catalogueKeys.length + ' filled');
