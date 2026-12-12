@@ -1,0 +1,295 @@
+// Wayfinder page code: draws each step and handles the buttons.
+// The matching maths lives in blend.js; the words live in data/feelings.js.
+
+(function () {
+  const Blend = WayfinderBlend;
+  const coreIds = CORE_FEELINGS.map(function (core) { return core.id; });
+  const coreById = {};
+  CORE_FEELINGS.forEach(function (core) { coreById[core.id] = core; });
+  const feelings = Blend.parseFeelings(FEELINGS_CSV, coreIds);
+
+  const stage = document.getElementById('stage');
+
+  const LAYER_PROMPTS = {
+    1: 'What is in the mix? Pick one feeling, or up to three.',
+    2: 'Which of these sound close? Pick up to three.',
+    3: 'Getting closer. Which of these fit? Pick up to three.',
+    4: 'More exact now. Which of these fit? Pick up to three.',
+    5: 'The finest words. Which of these fit? Pick up to three.',
+  };
+
+  // What the person has done so far.
+  //   steps: one entry per finished layer { layer, picks, blendBefore }
+  //   picks: what is selected on the layer being shown
+  //   shown: how many ranked words are on screen (grows with "show more")
+  const state = { layer: 1, blend: null, steps: [], picks: [], shown: Blend.WORDS_PER_PAGE };
+
+  // --- Small helpers to build page pieces ---------------------------------
+
+  const element = WayfinderDom.element;
+  const button = WayfinderDom.button;
+
+  // A stripe of the core colors a word belongs to, strongest first.
+  function colorStripe(vector) {
+    const topCores = Blend.strongestCores(vector, coreIds, 3);
+    const colors = topCores.map(function (id) { return coreById[id].color; });
+    const stripe = element('span', 'chip-stripe');
+    stripe.style.background = colors.length > 1
+      ? 'linear-gradient(to right, ' + colors.join(', ') + ')'
+      : colors[0];
+    return stripe;
+  }
+
+  function chipLabelFor(item) {
+    return item.word || item.label;
+  }
+
+  // Text under a word naming its cores, so color is never the only signal.
+  function coreCaption(item) {
+    if (!item.word) { return item.hint; }
+    return Blend.strongestCores(item.vector, coreIds, 2)
+      .map(function (id) { return coreById[id].label; })
+      .join(' + ');
+  }
+
+  function isPicked(item) {
+    return state.picks.indexOf(item) !== -1;
+  }
+
+  // selectable: false is used on the result screen, where chips only show words.
+  function buildChip(item, selectable) {
+    const chip = element('button', 'chip');
+    chip.type = 'button';
+    chip.appendChild(colorStripe(item.vector));
+    chip.appendChild(element('span', 'chip-word', chipLabelFor(item)));
+    chip.appendChild(element('span', 'chip-caption', coreCaption(item)));
+    if (selectable !== false) {
+      chip.setAttribute('aria-pressed', String(isPicked(item)));
+      chip.addEventListener('click', function () { togglePick(item); });
+    }
+    // Press and hold (or "?" on a keyboard) shows what the word means.
+    WayfinderDefinitions.attach(chip, chipLabelFor(item));
+    return chip;
+  }
+
+  // How many feelings the person started with (picked on the first page).
+  function startingFeelingCount() {
+    return state.steps.length > 0 ? state.steps[0].picks.length : state.picks.length;
+  }
+
+  // The last page starts short (their count plus a few); other pages show a full screenful.
+  function firstPageSize(layer) {
+    return layer === Blend.LAST_LAYER
+      ? startingFeelingCount() + Blend.FINAL_EXTRA_CANDIDATES
+      : Blend.WORDS_PER_PAGE;
+  }
+
+  function promptForLayer(layer) {
+    if (layer !== Blend.LAST_LAYER) { return LAYER_PROMPTS[layer]; }
+    const count = startingFeelingCount();
+    return 'You began with ' + count + (count === 1 ? ' feeling' : ' feelings') +
+      '. These words may fit best. Which ones really fit?';
+  }
+
+  // --- Actions -------------------------------------------------------------
+
+  function togglePick(item) {
+    const index = state.picks.indexOf(item);
+    if (index !== -1) {
+      state.picks.splice(index, 1);
+    } else if (state.picks.length < Blend.MAX_PICKS) {
+      state.picks.push(item);
+    } else {
+      showLimitHint();
+      return;
+    }
+    renderLayer();
+  }
+
+  function showLimitHint() {
+    const hint = document.getElementById('limit-hint');
+    if (hint) { hint.hidden = false; }
+  }
+
+  function goToNextLayer() {
+    state.steps.push({ layer: state.layer, picks: state.picks, blendBefore: state.blend });
+    state.blend = Blend.makeBlend(state.picks, state.blend);
+    state.layer += 1;
+    state.picks = [];
+    state.shown = firstPageSize(state.layer);
+    renderLayer();
+  }
+
+  function goBack() {
+    const previous = state.steps.pop();
+    state.layer = previous.layer;
+    state.blend = previous.blendBefore;
+    state.picks = previous.picks;
+    state.shown = firstPageSize(state.layer);
+    renderLayer();
+  }
+
+  function startOver() {
+    state.layer = 1;
+    state.blend = null;
+    state.steps = [];
+    state.picks = [];
+    state.shown = Blend.WORDS_PER_PAGE;
+    renderLayer();
+  }
+
+  // --- Screens -------------------------------------------------------------
+
+  function itemsForThisLayer() {
+    if (state.layer === 1) {
+      return CORE_FEELINGS.map(function (core, index) {
+        const item = Blend.coreAsItem(index, CORE_FEELINGS.length);
+        item.label = core.label;
+        item.hint = core.hint;
+        return item;
+      });
+    }
+    return Blend.rankLayer(feelings, state.layer, state.blend);
+  }
+
+  // Keep the same chip objects between redraws so selections stay selected.
+  const itemCache = {};
+  function cachedItemsForThisLayer() {
+    const key = state.layer + ':' + (state.blend ? state.blend.vector.join(',') : 'start');
+    if (!itemCache[key]) { itemCache[key] = itemsForThisLayer(); }
+    return itemCache[key];
+  }
+
+  function pathSummary() {
+    if (state.steps.length === 0) { return null; }
+    const words = state.steps.map(function (step) {
+      return step.picks.map(chipLabelFor).join(' + ');
+    });
+    return element('p', 'path', 'So far: ' + words.join('  >  '));
+  }
+
+  function renderLayer() {
+    const items = cachedItemsForThisLayer();
+    const visible = state.layer === 1 ? items : items.slice(0, state.shown);
+    const hasMore = state.layer > 1 && state.shown < items.length;
+    const isLast = state.layer === Blend.LAST_LAYER;
+
+    stage.replaceChildren();
+    stage.appendChild(element('p', 'step-count', 'Step ' + state.layer + ' of ' + Blend.LAST_LAYER));
+    const heading = element('h2', 'prompt', promptForLayer(state.layer));
+    heading.tabIndex = -1;
+    stage.appendChild(heading);
+    const summary = pathSummary();
+    if (summary) { stage.appendChild(summary); }
+    stage.appendChild(element('p', 'hint', isLast
+      ? 'It is fine to pick more or fewer than you started with. You know best. Press and hold a word to see what it means.'
+      : 'Press and hold any word to see what it means.'));
+
+    const grid = element('div', 'chip-grid');
+    visible.forEach(function (item) { grid.appendChild(buildChip(item)); });
+    stage.appendChild(grid);
+
+    const limitHint = element('p', 'hint', 'That is three. Tap one to un-pick it first.');
+    limitHint.id = 'limit-hint';
+    limitHint.hidden = true;
+    stage.appendChild(limitHint);
+
+    const controls = element('div', 'controls');
+    if (state.steps.length > 0) { controls.appendChild(button('Back', 'btn', goBack)); }
+    if (hasMore) {
+      controls.appendChild(button('None of these fit: show more', 'btn', function () {
+        state.shown += Blend.WORDS_PER_PAGE;
+        renderLayer();
+      }));
+    }
+    const hasPicks = state.picks.length > 0;
+    if (state.layer > 1 && hasPicks && !isLast) {
+      controls.appendChild(button('This is it', 'btn', renderResult));
+    }
+    const forward = button(isLast ? 'See my words' : 'Continue', 'btn btn-main', isLast ? renderResult : goToNextLayer);
+    forward.disabled = !hasPicks;
+    controls.appendChild(forward);
+    stage.appendChild(controls);
+
+    heading.focus({ preventScroll: true });
+  }
+
+  // What the save functions need: the final words with their colors, and the path.
+  function resultForSaving() {
+    return {
+      words: state.picks.map(function (item) {
+        const topCores = Blend.strongestCores(item.vector, coreIds, 3);
+        return { label: chipLabelFor(item), colors: topCores.map(function (id) { return coreById[id].color; }) };
+      }),
+      path: state.steps.map(function (step) { return step.picks.map(chipLabelFor).join(' + '); }),
+    };
+  }
+
+  // Adds this result to the person's log (a file they keep; see logfile.js).
+  function addToLogButton(status) {
+    const addButton = button('Add to my log', 'btn', function () {
+      const words = state.picks.map(chipLabelFor);
+      WayfinderLogStore.addEntry(words).then(function (outcome) {
+        addButton.disabled = true; // one click, one entry
+        status.textContent = outcome.saved
+          ? 'Added and saved to your linked log file.'
+          : 'Added. Open "My log" to see your summary and save the file.';
+      }, function () {
+        status.textContent = 'Could not write to your log file. Open "My log" to link it again.';
+      });
+    });
+    return addButton;
+  }
+
+  function showLog() {
+    WayfinderLogView.render(stage, { feelings: feelings, cores: CORE_FEELINGS, onClose: renderLayer });
+  }
+
+  function saveButton(label, status, saveFunction) {
+    return button(label, 'btn', function () {
+      saveFunction(resultForSaving()).then(function (outcome) {
+        if (outcome === 'downloaded') { status.textContent = 'Saved to your downloads (on iPhone: the Files app).'; }
+        if (outcome === 'shared') { status.textContent = 'Sent to the share sheet.'; }
+        if (outcome === 'cancelled') { status.textContent = ''; }
+      }, function () {
+        status.textContent = 'Could not save. You can write the words down or take a screenshot.';
+      });
+    });
+  }
+
+  function renderResult() {
+    stage.replaceChildren();
+    stage.appendChild(element('p', 'step-count', 'Your words'));
+    const heading = element('h2', 'prompt', 'Right now you may be feeling:');
+    heading.tabIndex = -1;
+    stage.appendChild(heading);
+
+    const grid = element('div', 'chip-grid chip-grid-result');
+    state.picks.forEach(function (item) {
+      grid.appendChild(buildChip(item, false));
+    });
+    stage.appendChild(grid);
+
+    const summary = pathSummary();
+    if (summary) { stage.appendChild(summary); }
+    stage.appendChild(element('p', 'hint',
+      'These are words to start from, not a verdict. Notice how it feels to name them. ' +
+      'If you see a therapist, these are good words to bring along.'));
+
+    const status = element('p', 'hint');
+    status.setAttribute('role', 'status');
+    const controls = element('div', 'controls');
+    controls.appendChild(button('Back', 'btn', renderLayer));
+    controls.appendChild(addToLogButton(status));
+    controls.appendChild(saveButton('Save as text', status, WayfinderSave.saveText));
+    controls.appendChild(saveButton('Save as image', status, WayfinderSave.savePicture));
+    controls.appendChild(button('Start over', 'btn btn-main', startOver));
+    stage.appendChild(controls);
+    stage.appendChild(status);
+
+    heading.focus({ preventScroll: true });
+  }
+
+  document.getElementById('log-toggle').addEventListener('click', showLog);
+  renderLayer();
+})();

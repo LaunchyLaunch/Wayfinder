@@ -1,0 +1,7 @@
+# Local project notes and settings (contain private working notes, not part of the app)
+.claude/
+
+# Editor and OS clutter
+.DS_Store
+Thumbs.db
+node_modules/

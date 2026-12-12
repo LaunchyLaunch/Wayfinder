@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wayfinder: find the words for what you feel</title>
+  <meta name="description" content="A free, open tool for putting words to mixed feelings. Not therapy; a support for reflection or for use alongside therapy.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <h1>Wayfinder</h1>
+        <p class="tagline">Find the words for what you feel. Pick one feeling or a mix.</p>
+      </div>
+      <button id="log-toggle" class="btn btn-small" type="button">My log</button>
+    </header>
+
+    <!-- The not-therapy notice stays visible on every screen (project decision, 2026-12-12). -->
+    <aside class="notice" role="note" aria-label="About this tool">
+      <strong>Not therapy.</strong>
+      Wayfinder is a tool for personal reflection, or to use alongside therapy with a
+      professional. It does not diagnose, treat or replace professional care.
+      In the US, if you are in crisis, call or text <strong>988</strong>.
+    </aside>
+
+    <section id="stage" class="stage" aria-live="polite"></section>
+
+    <footer class="page-footer">
+      <p>Runs only in your browser, with no server. Nothing is sent anywhere. Nothing is kept unless you choose to keep a log file on your own device.</p>
+      <p>Free and open: code under MIT, word catalogue under CC BY 4.0.</p>
+    </footer>
+  </main>
+
+  <script src="data/feelings.js"></script>
+  <script src="data/definitions.js"></script>
+  <script src="data/feels.js"></script>
+  <script src="src/dom.js"></script>
+  <script src="src/blend.js"></script>
+  <script src="src/definitions.js"></script>
+  <script src="src/save.js"></script>
+  <script src="src/log.js"></script>
+  <script src="src/logfile.js"></script>
+  <script src="src/logview.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
