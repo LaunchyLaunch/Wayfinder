@@ -15,9 +15,12 @@ const WayfinderDefinitions = (function () {
   const MOVE_TOLERANCE_SHARE = 0.02;
 
   let card = null;
+  let returnFocusTo = null; // the word the card was opened from, when a keyboard opened it
 
   function closeCard() {
     if (card) { card.hidden = true; }
+    // A keyboard user lands back on the word they were on, not at the top of the page.
+    if (returnFocusTo) { returnFocusTo.focus(); returnFocusTo = null; }
   }
 
   function buildCard() {
@@ -48,8 +51,11 @@ const WayfinderDefinitions = (function () {
     return link;
   }
 
-  function show(wordKey) {
+  // opener: pass the word's chip when a keyboard asked for the card, so focus moves into the card
+  // (its Close button) and comes back to the chip afterwards. Touch holds leave focus alone.
+  function show(wordKey, opener) {
     if (!card) { buildCard(); }
+    returnFocusTo = opener || null;
     const key = wordKey.toLowerCase();
     const definition = FEELING_DEFINITIONS[key];
     const feel = FEELING_FEELS[key];
@@ -78,6 +84,7 @@ const WayfinderDefinitions = (function () {
     close.addEventListener('click', closeCard);
     card.appendChild(close);
     card.hidden = false;
+    if (opener) { close.focus(); }
   }
 
   // Makes one chip respond to press-and-hold and to the "?" key.
@@ -116,7 +123,7 @@ const WayfinderDefinitions = (function () {
     // Phones may open their own menu on a long press; we show the card instead.
     chip.addEventListener('contextmenu', function (event) { event.preventDefault(); });
     chip.addEventListener('keydown', function (event) {
-      if (event.key === '?') { event.preventDefault(); show(wordKey); }
+      if (event.key === '?') { event.preventDefault(); show(wordKey, chip); }
     });
   }
 
