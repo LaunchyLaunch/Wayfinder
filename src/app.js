@@ -305,6 +305,7 @@
     return button(label, 'btn', function () {
       saveFunction(resultForSaving()).then(function (outcome) {
         if (outcome === 'downloaded') { status.textContent = 'Saved to your downloads (on iPhone: the Files app).'; }
+        if (outcome === 'saved') { status.textContent = 'Saved.'; }
         if (outcome === 'shared') { status.textContent = 'Sent to the share sheet.'; }
         if (outcome === 'cancelled') { status.textContent = ''; }
       }, function () {

@@ -222,9 +222,8 @@ const WayfinderLogView = (function () {
     if (!WayfinderLogStore.isLinked() && entries.length > 0) {
       controls.appendChild(button('Save log file', 'btn btn-main', function () {
         runFileAction(WayfinderLogStore.saveCopy, function (outcome) {
-          return outcome === 'downloaded'
-            ? 'Saved. Replace your old log file with this one (on iPhone, look in the Files app).'
-            : 'Sent to the share sheet.';
+          if (outcome === 'shared') { return 'Sent to the share sheet.'; }
+          return 'Saved. Replace your old log file with this one (on iPhone, look in the Files app).';
         });
       }));
     }

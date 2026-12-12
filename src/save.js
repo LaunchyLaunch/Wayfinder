@@ -139,10 +139,38 @@ const WayfinderSave = (function () {
     setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
   }
 
-  // Returns 'shared', 'downloaded' or 'cancelled'.
+  // A phone or tablet has a finger as its main pointer. There the share sheet is the natural way
+  // to save (Files, Photos, Messages). A desktop also offers a share sheet (Windows, Mac) but
+  // people there expect the normal Save dialog, so it is not used.
+  function isTouchFirstDevice() {
+    return window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  }
+
+  // Desktop Chrome / Edge: the normal Save dialog, so the person chooses the folder.
+  async function saveWithDialog(blob, filename, mimeType) {
+    const extension = filename.slice(filename.lastIndexOf('.'));
+    const handle = await window.showSaveFilePicker({
+      suggestedName: filename,
+      types: [{ description: 'Wayfinder file', accept: { [mimeType]: [extension] } }],
+    });
+    const writable = await handle.createWritable();
+    await writable.write(blob);
+    await writable.close();
+  }
+
+  // Returns 'shared', 'saved' (chosen in the Save dialog), 'downloaded' or 'cancelled'.
   async function deliver(blob, filename, mimeType) {
     const file = new File([blob], filename, { type: mimeType });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    if (!isTouchFirstDevice() && typeof window.showSaveFilePicker === 'function') {
+      try {
+        await saveWithDialog(blob, filename, mimeType);
+        return 'saved';
+      } catch (error) {
+        if (error.name === 'AbortError') { return 'cancelled'; }
+        // Any other failure (for example a blocked folder): fall through to a plain download.
+      }
+    }
+    if (isTouchFirstDevice() && navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
         await navigator.share({ files: [file], title: 'Wayfinder' });
         return 'shared';
