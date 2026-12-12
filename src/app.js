@@ -29,10 +29,22 @@
   const element = WayfinderDom.element;
   const button = WayfinderDom.button;
 
+  // The colors of the cores a word belongs to, strongest first (at most three).
+  function colorsFor(vector) {
+    return Blend.strongestCores(vector, coreIds, 3).map(function (id) { return coreById[id].color; });
+  }
+
+  // Gives an element its word's colors as --c1..--c3, so the stylesheet can tint it.
+  function applyWordColors(node, vector) {
+    const colors = colorsFor(vector);
+    node.style.setProperty('--c1', colors[0]);
+    node.style.setProperty('--c2', colors[1] || colors[0]);
+    node.style.setProperty('--c3', colors[2] || colors[1] || colors[0]);
+  }
+
   // A stripe of the core colors a word belongs to, strongest first.
   function colorStripe(vector) {
-    const topCores = Blend.strongestCores(vector, coreIds, 3);
-    const colors = topCores.map(function (id) { return coreById[id].color; });
+    const colors = colorsFor(vector);
     const stripe = element('span', 'chip-stripe');
     stripe.style.background = colors.length > 1
       ? 'linear-gradient(to right, ' + colors.join(', ') + ')'
@@ -58,8 +70,9 @@
 
   // selectable: false is used on the result screen, where chips only show words.
   function buildChip(item, selectable) {
-    const chip = element('button', 'chip');
+    const chip = element('button', item.word ? 'chip' : 'chip chip-core');
     chip.type = 'button';
+    applyWordColors(chip, item.vector);
     chip.appendChild(colorStripe(item.vector));
     chip.appendChild(element('span', 'chip-word', chipLabelFor(item)));
     chip.appendChild(element('span', 'chip-caption', coreCaption(item)));
@@ -129,6 +142,13 @@
     renderLayer();
   }
 
+  // Ends the walk with the words picked on the previous page. Steps back one page (so "Back" on
+  // the result returns to that page with its words still picked), then shows the result.
+  function finishWithEarlierWords() {
+    goBack();
+    renderResult();
+  }
+
   function startOver() {
     state.layer = 1;
     state.blend = null;
@@ -162,10 +182,28 @@
 
   function pathSummary() {
     if (state.steps.length === 0) { return null; }
-    const words = state.steps.map(function (step) {
-      return step.picks.map(chipLabelFor).join(' + ');
+    // One small tinted pill per word picked so far, with an arrow between pages.
+    const trail = element('p', 'path');
+    trail.appendChild(element('span', 'path-label', 'So far'));
+    state.steps.forEach(function (step, index) {
+      if (index > 0) { trail.appendChild(element('span', 'path-arrow', '›')); }
+      step.picks.forEach(function (item) {
+        const pill = element('span', 'path-pill', chipLabelFor(item));
+        applyWordColors(pill, item.vector);
+        trail.appendChild(pill);
+      });
     });
-    return element('p', 'path', 'So far: ' + words.join('  >  '));
+    return trail;
+  }
+
+  // Five segments, one per page; the ones reached so far are filled with the eight core colors.
+  function progressBar(layer) {
+    const bar = element('div', 'progress');
+    bar.setAttribute('aria-hidden', 'true');
+    for (let step = 1; step <= Blend.LAST_LAYER; step++) {
+      bar.appendChild(element('span', step <= layer ? 'progress-step progress-done' : 'progress-step'));
+    }
+    return bar;
   }
 
   function renderLayer() {
@@ -175,6 +213,7 @@
     const isLast = state.layer === Blend.LAST_LAYER;
 
     stage.replaceChildren();
+    stage.appendChild(progressBar(state.layer));
     stage.appendChild(element('p', 'step-count', 'Step ' + state.layer + ' of ' + Blend.LAST_LAYER));
     const heading = element('h2', 'prompt', promptForLayer(state.layer));
     heading.tabIndex = -1;
@@ -205,6 +244,11 @@
     const hasPicks = state.picks.length > 0;
     if (state.layer > 1 && hasPicks && !isLast) {
       controls.appendChild(button('This is it', 'btn', renderResult));
+    }
+    // Nothing on this page fits? The person can stop with what they chose on the page before,
+    // so no page ever forces a pick: they can go as deep as they want and no deeper.
+    if (state.layer > 1 && !hasPicks) {
+      controls.appendChild(button('This is it: use my earlier words', 'btn', finishWithEarlierWords));
     }
     const forward = button(isLast ? 'See my words' : 'Continue', 'btn btn-main', isLast ? renderResult : goToNextLayer);
     forward.disabled = !hasPicks;
@@ -302,6 +346,34 @@
     heading.focus({ preventScroll: true });
   }
 
+  // The header mark: one petal per core feeling, in its color, around a small center.
+  function drawBrandMark() {
+    const petals = document.getElementById('brand-petals');
+    if (!petals) { return; }
+    CORE_FEELINGS.forEach(function (core, index) {
+      petals.appendChild(WayfinderDom.svgElement('ellipse', {
+        cx: 0, cy: -27, rx: 10, ry: 21, fill: core.color, opacity: 0.92,
+        transform: 'rotate(' + (index * 360 / CORE_FEELINGS.length) + ')',
+      }));
+    });
+  }
+
+  // Theme: follows the device by default ("Auto"). The button cycles Auto > Dark > Light for this
+  // visit only; nothing is stored, so the next visit starts on Auto again.
+  const THEME_CHOICES = ['auto', 'dark', 'light'];
+  let themeChoice = 'auto';
+  function applyTheme() {
+    const root = document.documentElement;
+    if (themeChoice === 'auto') { root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme', themeChoice); }
+    document.getElementById('theme-toggle').textContent = 'Theme: ' + themeChoice[0].toUpperCase() + themeChoice.slice(1);
+  }
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    themeChoice = THEME_CHOICES[(THEME_CHOICES.indexOf(themeChoice) + 1) % THEME_CHOICES.length];
+    applyTheme();
+  });
+  applyTheme();
+
   document.getElementById('log-toggle').addEventListener('click', showLog);
+  drawBrandMark();
   renderLayer();
 })();
