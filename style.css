@@ -37,7 +37,10 @@ body {
   padding: 4% 4% 6%;
 }
 
-.page-header { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--gap); }
+/* Wraps so large text never pushes "My log" off the screen. */
+.page-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--gap); }
+.page-header > div { flex: 1 1 10rem; min-width: 0; }
+.page-header h1 { overflow-wrap: anywhere; }
 .page-header h1 { margin: 0; font-size: 2rem; letter-spacing: 0.02em; }
 .btn-small { flex: 0 0 auto; min-height: var(--touch-floor); padding: 0.25rem 1rem; }
 
