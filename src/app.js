@@ -241,8 +241,20 @@
     return addButton;
   }
 
+  // The screen the person was on before opening the log, kept as it was so closing the log
+  // (Back, or pressing "My log" again) returns to exactly that screen, answers and all.
+  let screenBeforeLog = null;
+
+  function closeLog() {
+    const saved = screenBeforeLog;
+    screenBeforeLog = null;
+    if (saved) { stage.replaceChildren.apply(stage, saved); } else { renderLayer(); }
+  }
+
   function showLog() {
-    WayfinderLogView.render(stage, { feelings: feelings, cores: CORE_FEELINGS, onClose: renderLayer });
+    if (screenBeforeLog) { closeLog(); return; }
+    screenBeforeLog = Array.from(stage.childNodes);
+    WayfinderLogView.render(stage, { feelings: feelings, cores: CORE_FEELINGS, onClose: closeLog });
   }
 
   function saveButton(label, status, saveFunction) {
