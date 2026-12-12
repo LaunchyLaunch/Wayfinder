@@ -155,15 +155,39 @@ const WayfinderLogView = (function () {
       'Your log is a small file that stays on your own device. Wayfinder reads it, adds new entries, ' +
       'and draws this summary. Nothing is sent anywhere.'));
 
-    const card = element('div', 'card');
-    if (summary.entryCount === 0) {
-      card.appendChild(element('p', null,
-        'No entries in the last two weeks. Finish a Wayfinder and choose "Add to my log", ' +
-        'or open a log file you already have.'));
+    // Nothing loaded yet: lead with the choice, not an empty chart (someone had to scroll to find it).
+    const choosingFirstLog = !WayfinderLogStore.isLinked() && entries.length === 0;
+    if (choosingFirstLog) {
+      const choice = element('div', 'card');
+      choice.appendChild(element('h3', null, 'Load a log'));
+      choice.appendChild(element('p', 'hint',
+        WayfinderLogStore.canLinkFile
+          ? 'Open a log file you already keep, or start a new one. You choose where it is saved.'
+          : 'Open a log file you already keep. To start a new one, finish a Wayfinder, choose "Add to my log", ' +
+            'then save the file it gives you.'));
+      const choiceButtons = element('div', 'controls');
+      choiceButtons.appendChild(button('Open a log I already have', 'btn btn-main', function () {
+        runFileAction(WayfinderLogStore.openLog, function () {
+          return WayfinderLogStore.isLinked() ? 'Log opened and linked.' : 'Log opened. Use "Save log file" after adding entries.';
+        });
+      }));
+      if (WayfinderLogStore.canLinkFile) {
+        choiceButtons.appendChild(button('Start a new log', 'btn', function () {
+          runFileAction(WayfinderLogStore.createLog, function () { return 'Log file created and linked.'; });
+        }));
+      }
+      choice.appendChild(choiceButtons);
+      stage.appendChild(choice);
+    } else {
+      const card = element('div', 'card');
+      if (summary.entryCount === 0) {
+        card.appendChild(element('p', null,
+          'No entries in the last two weeks. Finish a Wayfinder and choose "Add to my log".'));
+      }
+      card.appendChild(buildChart(summary, options.cores, new Date()));
+      card.appendChild(buildLegend(options.cores));
+      stage.appendChild(card);
     }
-    card.appendChild(buildChart(summary, options.cores, new Date()));
-    card.appendChild(buildLegend(options.cores));
-    stage.appendChild(card);
 
     if (summary.entryCount > 0) {
       const insights = element('div', 'insight-grid');
@@ -183,15 +207,17 @@ const WayfinderLogView = (function () {
 
     const controls = element('div', 'controls');
     controls.appendChild(button('Back', 'btn', options.onClose));
-    controls.appendChild(button('Open my log file', 'btn', function () {
-      runFileAction(WayfinderLogStore.openLog, function () {
-        return WayfinderLogStore.isLinked() ? 'Log opened and linked.' : 'Log opened. Use "Save log file" after adding entries.';
-      });
-    }));
-    if (WayfinderLogStore.canLinkFile && !WayfinderLogStore.isLinked()) {
-      controls.appendChild(button('Create a log file', 'btn', function () {
-        runFileAction(WayfinderLogStore.createLog, function () { return 'Log file created and linked.'; });
+    if (!choosingFirstLog) {
+      controls.appendChild(button('Open a different log', 'btn', function () {
+        runFileAction(WayfinderLogStore.openLog, function () {
+          return WayfinderLogStore.isLinked() ? 'Log opened and linked.' : 'Log opened. Use "Save log file" after adding entries.';
+        });
       }));
+      if (WayfinderLogStore.canLinkFile && !WayfinderLogStore.isLinked()) {
+        controls.appendChild(button('Start a new log', 'btn', function () {
+          runFileAction(WayfinderLogStore.createLog, function () { return 'Log file created and linked.'; });
+        }));
+      }
     }
     if (!WayfinderLogStore.isLinked() && entries.length > 0) {
       controls.appendChild(button('Save log file', 'btn btn-main', function () {
