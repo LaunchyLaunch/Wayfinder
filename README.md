@@ -76,6 +76,12 @@ Everything is bundled with the page, so looking a word up sends nothing anywhere
   ("judge") and the link goes to that page.
 - `data/feels.js`: the "how it feels" lines, written for this project.
 
+## Credits
+
+Wayfinder was designed and built by Launch Machine, LLC together with Claude, an AI model made
+by Anthropic, which helped write the code, the word catalogue, the "how it feels" lines and
+these docs. Definitions come from Wiktionary and its contributors.
+
 ## License
 
 - Code: GNU AGPL-3.0-or-later (`LICENSE`), copyright (c) 2026 Launch Machine, LLC. If you run a
