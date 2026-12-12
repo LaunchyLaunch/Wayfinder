@@ -70,7 +70,10 @@ Press and hold any word (on a keyboard: focus it and press `?`) to open a card w
 real dictionary definition, a short "how it feels" line, and a link to the source page.
 Everything is bundled with the page, so looking a word up sends nothing anywhere.
 
-- `data/definitions.js`: definitions from Wiktionary, each with its page link.
+- `data/definitions.js`: definitions from Wiktionary, each with its page link (506 of 522
+  words). A few phrases and words have no usable Wiktionary entry; their card shows only the
+  "how it feels" line. For past forms like "judged" the definition comes from the base word
+  ("judge") and the link goes to that page.
 - `data/feels.js`: the "how it feels" lines, written for this project.
 
 ## License
