@@ -7,6 +7,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wayfinder: find the words for what you feel</title>
   <meta name="description" content="A free, open tool for putting words to mixed feelings. Not therapy; a support for reflection or for use alongside therapy.">
+  <meta name="theme-color" content="#11141b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -41,7 +45,7 @@
 
     <footer class="page-footer">
       <p>Runs only in your browser, with no server. Nothing is sent anywhere. Nothing is kept unless you choose to keep a log file on your own device.</p>
-      <p><a href="privacy.html">Privacy: what this page does and does not collect</a></p>
+      <p><a href="help.html">How to use Wayfinder</a> &middot; <a href="privacy.html">Privacy: what this page does and does not collect</a></p>
       <p>Free and open: code under AGPL-3.0 (<a href="https://github.com/LaunchyLaunch/Wayfinder" target="_blank" rel="noopener noreferrer">source code</a>), word catalogue under CC BY 4.0. Definitions from
         <a href="https://en.wiktionary.org" target="_blank" rel="noopener noreferrer">Wiktionary</a> (CC BY-SA 4.0).</p>
     </footer>
@@ -58,5 +62,6 @@
   <script src="src/logfile.js"></script>
   <script src="src/logview.js"></script>
   <script src="src/app.js"></script>
+  <script src="src/offline.js"></script>
 </body>
 </html>

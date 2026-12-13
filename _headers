@@ -2,9 +2,19 @@
 # Content-Security-Policy is the enforcement behind the privacy page: the browser itself refuses
 # any request to another site (connect-src 'none'), any outside script/style/image, any form
 # submission and any framing of the page. Scripts and styles must come from this site's own files.
+# manifest-src 'self' lets the browser read this site's own app manifest (install to home screen).
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+
+# The offline helper (sw.js) copies this site's own files into the device's cache, which counts
+# as a request, so its policy allows requests to this same site and nowhere else. Pages joins
+# headers from every matching rule, so the rule above is detached first, otherwise its
+# connect-src 'none' would still apply on top.
+/sw.js
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'
+  Cache-Control: no-cache

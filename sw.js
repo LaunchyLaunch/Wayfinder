@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Launch Machine, LLC
+// Offline support. Caches only Wayfinder's own files, so the page opens with no connection.
+// It stores no one's words and sends nothing anywhere: it only copies this site's own files.
+// Bump VERSION whenever the SHELL list changes, so old copies are dropped.
+const VERSION = 'v1';
+const CACHE = 'wayfinder-' + VERSION;
+const SHELL = [
+  './',
+  'index.html',
+  'privacy.html',
+  'help.html',
+  'style.css',
+  'manifest.webmanifest',
+  'data/feelings.js',
+  'data/definitions.js',
+  'data/feels.js',
+  'src/dom.js',
+  'src/blend.js',
+  'src/definitions.js',
+  'src/save.js',
+  'src/log.js',
+  'src/logfile.js',
+  'src/logview.js',
+  'src/app.js',
+  'src/offline.js',
+  'icons/icon.svg',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/icon-maskable-512.png',
+  'icons/apple-touch-icon.png',
+];
+
+self.addEventListener('install', function (event) {
+  // 'reload' skips the browser's HTTP cache, which may still hold older files.
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(function (cache) { return cache.addAll(SHELL.map(function (url) { return new Request(url, { cache: 'reload' }); })); })
+      .then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys()
+      .then(function (keys) { return Promise.all(keys.filter(function (key) { return key !== CACHE; }).map(function (key) { return caches.delete(key); })); })
+      .then(function () { return self.clients.claim(); })
+  );
+});
+
+// Fresh files when online (so a new version arrives on its own); the saved copy when offline.
+self.addEventListener('fetch', function (event) {
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET' || url.origin !== location.origin) { return; }
+  // The app and its pages share one cached name each; "/" and "/index.html" are the same page.
+  const isApp = event.request.mode === 'navigate' && /\/(index\.html)?$/.test(url.pathname);
+  const key = isApp ? 'index.html' : event.request;
+  event.respondWith(networkFirst(event.request, key));
+});
+
+function networkFirst(request, cacheKey) {
+  return caches.open(CACHE).then(function (cache) {
+    // A slow connection should not make the page wait: after 4 s, use the saved copy.
+    return fetch(request.mode === 'navigate' ? request.url : request, { cache: 'no-cache', signal: AbortSignal.timeout(4000) })
+      .then(function (response) {
+        if (response.ok) { cache.put(cacheKey, response.clone()); }
+        return response;
+      })
+      .catch(function (error) {
+        return cache.match(cacheKey, { ignoreSearch: true }).then(function (saved) {
+          if (saved) { return saved; }
+          throw error;
+        });
+      });
+  });
+}
