@@ -354,6 +354,25 @@ body {
 .gate-card .btn { width: 100%; margin: var(--space-s) 0; }
 .gate-card .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
+/* --- My log page spacing ---
+   One rhythm for every block on the page: --space-m between blocks, tighter under the title,
+   --space-l before the buttons. These rules come after the generic ones above so they win. */
+.log-screen > * { margin: 0; }
+.log-screen > * + * { margin-top: var(--space-m); }
+.log-screen > .prompt { margin-top: 0.3rem; }
+.log-screen > .prompt + .hint { margin-top: var(--space-s); }
+.log-screen > .controls { margin-top: var(--space-l); }
+.log-screen > .controls + [role="status"] { margin-top: var(--space-s); }
+.log-screen > [role="status"]:empty { display: none; }
+/* Inside the blocks: the same top and bottom room, and one gap between a block's own parts. */
+.log-screen .card, .log-screen .insight { padding: var(--space-m) 4%; }
+.log-screen .card h3, .log-screen .insight h3 { margin: 0 0 var(--space-s); }
+.log-screen .card > * + *, .log-screen .insight > * + * { margin-top: var(--space-s); }
+.log-screen .card .controls { margin-top: var(--space-m); }
+.log-screen .legend { margin-top: var(--space-s); }
+.log-screen .insight .hint { margin: 0; }
+.log-screen .linked, .log-screen .unsaved { padding: var(--space-s) var(--space-m); }
+
 /* The install steps card reuses the agreement card; this is just its numbered list. */
 .install-steps { margin: 0 0 var(--space-m); padding-left: 1.4rem; line-height: 1.6; }
 .install-steps li { margin: 0 0 var(--space-s); }

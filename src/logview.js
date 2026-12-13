@@ -130,13 +130,13 @@ const WayfinderLogView = (function () {
   }
 
   // options: { feelings, cores, onClose }
-  function render(stage, options) {
+  function render(stageRoot, options) {
     const entries = WayfinderLogStore.getEntries();
     const summary = WayfinderLog.summarize(entries, new Date(), options.feelings, options.cores);
     const status = element('p', 'hint');
     status.setAttribute('role', 'status');
 
-    function redraw() { render(stage, options); }
+    function redraw() { render(stageRoot, options); }
 
     function runFileAction(action, doneMessage) {
       action().then(function (result) {
@@ -150,7 +150,9 @@ const WayfinderLogView = (function () {
       });
     }
 
-    stage.replaceChildren();
+    // Every block of this page sits inside one wrapper, so style.css can space them all by the same rule.
+    const stage = element('div', 'log-screen');
+    stageRoot.replaceChildren(stage);
     stage.appendChild(element('p', 'step-count', 'My log'));
     stage.appendChild(element('h2', 'prompt', 'The last two weeks'));
     stage.appendChild(element('p', 'hint',
