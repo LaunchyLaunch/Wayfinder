@@ -96,7 +96,8 @@ body {
 }
 
 /* Wraps so large text never pushes "My log" off the screen. */
-.page-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--gap); }
+/* The header owns the space below it, so it can never touch whatever comes next (the progress bar). */
+.page-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--gap); margin-bottom: var(--space-l); }
 .page-header > div { flex: 1 1 10rem; min-width: 0; }
 .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 3%; }
 .brand > div { flex: 1 1 8rem; min-width: 0; }
