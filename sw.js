@@ -3,7 +3,7 @@
 // Offline support. Caches only Wayfinder's own files, so the page opens with no connection.
 // It stores no one's words and sends nothing anywhere: it only copies this site's own files.
 // Bump VERSION whenever the SHELL list changes, so old copies are dropped.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = 'wayfinder-' + VERSION;
 const SHELL = [
   './',
@@ -60,10 +60,23 @@ self.addEventListener('fetch', function (event) {
   event.respondWith(networkFirst(event.request, key));
 });
 
+// Same body, status and headers, but not marked as having been redirected.
+function cleanCopy(response) {
+  return response.blob().then(function (body) {
+    return new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers });
+  });
+}
+
 function networkFirst(request, cacheKey) {
   return caches.open(CACHE).then(function (cache) {
     // A slow connection should not make the page wait: after 4 s, use the saved copy.
     return fetch(request.mode === 'navigate' ? request.url : request, { cache: 'no-cache', signal: AbortSignal.timeout(4000) })
+      .then(function (response) {
+        // Cloudflare answers "terms.html" with a redirect to "/terms". A browser refuses to show a
+        // page when the helper hands it a response that came through a redirect (it shows an error
+        // page), so pass on a clean copy of the same content instead.
+        return response.redirected ? cleanCopy(response) : response;
+      })
       .then(function (response) {
         if (response.ok) { cache.put(cacheKey, response.clone()); }
         return response;
