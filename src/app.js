@@ -361,21 +361,7 @@
     });
   }
 
-  // Theme: follows the device by default ("Auto"). The button cycles Auto > Dark > Light for this
-  // visit only; nothing is stored, so the next visit starts on Auto again.
-  const THEME_CHOICES = ['auto', 'dark', 'light'];
-  let themeChoice = 'auto';
-  function applyTheme() {
-    const root = document.documentElement;
-    if (themeChoice === 'auto') { root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme', themeChoice); }
-    document.getElementById('theme-toggle').textContent = 'Theme: ' + themeChoice[0].toUpperCase() + themeChoice.slice(1);
-  }
-  document.getElementById('theme-toggle').addEventListener('click', function () {
-    themeChoice = THEME_CHOICES[(THEME_CHOICES.indexOf(themeChoice) + 1) % THEME_CHOICES.length];
-    applyTheme();
-  });
-  applyTheme();
-
+  // The color theme has no button: the page follows the device's light or dark setting (see style.css).
   document.getElementById('log-toggle').addEventListener('click', showLog);
   drawBrandMark();
   renderLayer();

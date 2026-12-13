@@ -5,9 +5,8 @@
    The only fixed numbers are a touch-target floor and a maximum page width so
    lines do not stretch on a tablet or desktop. */
 
-/* Dark is the default. A device that asks for light gets light, and the header toggle
-   switches for the current visit only (nothing is stored). Every color the page uses
-   comes from these variables, so both themes stay in step. */
+/* Dark is the default. A device that asks for light gets light; there is no theme button.
+   Every color the page uses comes from these variables, so both themes stay in step. */
 :root {
   color-scheme: dark;
   --ink: #e9ecf3;
@@ -36,24 +35,8 @@
   --radius: 1rem;
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-  --ink: #1f2430;
-  --ink-soft: #4a5163;
-  --paper: #fbf9f4;
-  --card: #ffffff;
-  --line: #d9d4c7;
-  --accent: #2b4a7a;
-  --accent-strong: #2b4a7a;
-  --notice-bg: rgba(255, 244, 214, 0.7);
-  --good-bg: #e6f4f1;
-  --plot-grid: #ece8dc;
-  --wash: 0.12;
-  --shadow: rgba(31, 36, 48, 0.2);
-}
-
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
+  :root {
     color-scheme: light;
     --ink: #1f2430;
     --ink-soft: #4a5163;
@@ -95,15 +78,14 @@ body {
   padding: 6% 4% 8%;
 }
 
-/* The header is a small grid. Top row: Theme in the left corner, Install in the right corner.
-   Below, centered: the mark and name, the tagline, then My log.
-   The space between the top row and the title equals the space between My log and the progress
-   bar (both --space-l), so the header is framed evenly. */
+/* The header is a small grid. Top row: Install in the right corner. Below, centered: the mark
+   and name, the tagline, then My log. The space between the top row and the title equals the
+   space between My log and the progress bar (both --space-l), so the header is framed evenly. */
 .page-header {
   --title-size: clamp(1.25rem, 8.75vw, 2.875rem); /* shrinks with the screen so a big text setting never splits the word */
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-areas: "theme install" "title title" "tagline tagline" "log log";
+  grid-template-areas: ". install" "title title" "tagline tagline" "log log";
   align-items: center;
   justify-items: center;
   gap: var(--space-m) var(--gap);
@@ -114,7 +96,6 @@ body {
 .brand-title { grid-area: title; display: flex; align-items: center; justify-content: center; gap: calc(var(--title-size) * 0.4); min-width: 0; margin-top: calc(var(--space-l) - var(--space-m)); }
 .brand-mark { flex: 0 0 auto; width: calc(var(--title-size) * 1.25); height: auto; filter: drop-shadow(0 0.15rem 0.35rem var(--shadow)); }
 .page-header .tagline { grid-area: tagline; margin: 0; text-align: center; }
-.theme-corner { grid-area: theme; justify-self: start; }
 .install-corner { grid-area: install; justify-self: end; }
 .log-button { grid-area: log; }
 .page-header h1 {
@@ -376,5 +357,6 @@ body {
 .install-steps { margin: 0 0 var(--space-m); padding-left: 1.4rem; line-height: 1.6; }
 .install-steps li { margin: 0 0 var(--space-s); }
 
-.page-footer { margin-top: calc(var(--space-l) * 1.5); color: var(--ink-soft); font-size: 0.85rem; line-height: 1.5; }
+/* Continue button, the note, and the footer are each --space-l apart, so the bottom reads evenly. */
+.page-footer { margin-top: var(--space-l); color: var(--ink-soft); font-size: 0.85rem; line-height: 1.5; }
 .page-footer p { margin: 0 0 var(--space-s); }
