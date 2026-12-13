@@ -26,7 +26,13 @@
 
   --touch-floor: 2.75rem;   /* smallest comfortable tap height */
   --page-max: 52rem;        /* stop growing on large screens */
-  --gap: 2.5vmin;
+  /* One spacing scale for the whole page, so every row sits the same distance from the
+     next. Before this, rows used a mix of rem, % and vmin, which felt crowded and uneven.
+     --gap (between cards and buttons) grows a little with the screen width, within limits. */
+  --space-s: 0.5rem;        /* tight: label to its title, title to its hint */
+  --space-m: 1rem;          /* related blocks */
+  --space-l: 1.75rem;       /* sections: header, notice, the step, the footer */
+  --gap: clamp(0.7rem, 2.4vw, 1rem);
   --radius: 1rem;
 }
 
@@ -138,22 +144,35 @@ body {
 .unsaved { background: var(--notice-bg); }
 .tagline { margin: 0.25rem 0 0; color: var(--ink-soft); }
 
-/* Always visible, but quiet: soft tint and a slim edge, smaller type than the page. */
+/* Always visible, but quiet: a slim, small-type strip with a thin amber hairline and a
+   small amber dot, so it reads as a note and not as a banner. */
 .notice {
-  margin: 1.1rem 0;
-  padding: 2% 3.5%;
-  background: var(--notice-bg);
-  border: 0.0625rem solid rgba(217, 164, 0, 0.35);
-  border-left: 0.3rem solid var(--notice-line);
-  border-radius: 0.75rem;
-  font-size: 0.88rem;
-  line-height: 1.45;
+  margin: var(--space-m) 0 var(--space-l);
+  padding: 0.45rem 0.8rem 0.45rem 1.6rem;
+  position: relative;
+  background: color-mix(in srgb, var(--notice-bg) 55%, transparent);
+  border: 0.0625rem solid color-mix(in srgb, var(--notice-line) 28%, transparent);
+  border-radius: 0.6rem;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.4;
 }
+.notice::before {
+  content: "";
+  position: absolute;
+  left: 0.65rem;
+  top: 0.8rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--notice-line);
+}
+.notice strong { color: var(--ink); }
 
-.stage { margin-top: 1rem; }
+.stage { margin-top: 0; }
 
 /* Five segments, one per page. The reached ones are filled with the eight core colors. */
-.progress { display: flex; gap: 1.5%; margin: 0 0 0.6rem; }
+.progress { display: flex; gap: 1.5%; margin: 0 0 var(--space-m); }
 .progress-step { flex: 1 1 0; height: 0.35rem; border-radius: 1rem; background: color-mix(in srgb, var(--ink) 14%, transparent); }
 .progress-done { background: linear-gradient(90deg, #f2b705, #e05a8a, #3fa7a0, #3b6fb6, #d64545, #7b57b8, #8a6a4f, #f28c28); background-size: 500% 100%; }
 .progress-step:nth-child(1).progress-done { background-position: 0% 0; }
@@ -163,9 +182,9 @@ body {
 .progress-step:nth-child(5).progress-done { background-position: 100% 0; }
 
 .step-count { margin: 0; color: var(--ink-soft); font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; }
-.prompt { margin: 0.25rem 0 0.75rem; font-size: 1.6rem; line-height: 1.25; font-weight: 750; }
+.prompt { margin: 0.3rem 0 var(--space-s); font-size: 1.6rem; line-height: 1.3; font-weight: 750; }
 .prompt:focus { outline: none; }
-.hint { color: var(--ink-soft); font-size: 0.95rem; }
+.hint { margin: 0 0 var(--space-s); color: var(--ink-soft); font-size: 0.95rem; line-height: 1.5; }
 
 /* The words picked so far, as small pills tinted with their own colors. */
 .path { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.4rem; margin: 0 0 0.6rem; font-size: 0.9rem; color: var(--ink-soft); }
@@ -187,7 +206,7 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(clamp(7rem, 28%, 14rem), 1fr));
   gap: var(--gap);
-  margin: 1rem 0;
+  margin: var(--space-m) 0 var(--space-l);
 }
 .chip-grid-result { grid-template-columns: repeat(auto-fit, minmax(clamp(9rem, 40%, 18rem), 1fr)); }
 
@@ -247,7 +266,7 @@ body {
 .chip-core .chip-caption { padding-bottom: 0.1rem; }
 
 /* Controls share the row and wrap rather than run off the screen. */
-.controls { display: flex; flex-wrap: wrap; gap: var(--gap); margin-top: 1rem; }
+.controls { display: flex; flex-wrap: wrap; gap: var(--gap); margin-top: var(--space-m); }
 .btn {
   flex: 1 1 28%;
   min-height: var(--touch-floor);
@@ -304,5 +323,5 @@ body {
 .prose .lead { font-size: 1.1rem; }
 .plain-title { margin: 0.5rem 0 0; font-size: 2rem; }
 
-.page-footer { margin-top: 2rem; color: var(--ink-soft); font-size: 0.85rem; }
-.page-footer p { margin: 0.2rem 0; }
+.page-footer { margin-top: calc(var(--space-l) * 1.5); color: var(--ink-soft); font-size: 0.85rem; line-height: 1.5; }
+.page-footer p { margin: 0 0 var(--space-s); }
