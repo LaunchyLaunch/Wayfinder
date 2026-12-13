@@ -326,5 +326,26 @@ body {
 .prose .lead { font-size: 1.1rem; }
 .plain-title { margin: 0.5rem 0 0; font-size: 2rem; }
 
+/* The first-visit agreement: a dim layer over the page with one card that scrolls inside itself
+   on a short screen. The card is a share of the width, capped so it stays readable on a tablet. */
+.gate { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 4%; background: rgba(5, 7, 12, 0.82); }
+.gate-card {
+  width: 100%;
+  max-width: 34rem;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--space-m) calc(var(--space-m) * 1.25);
+  background: var(--card);
+  border: 0.0625rem solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 0.5rem 2rem var(--shadow);
+}
+.gate-title { margin: 0 0 var(--space-s); font-size: 1.4rem; }
+.gate-title:focus { outline: none; }
+.gate-row { display: flex; gap: 0.75rem; align-items: flex-start; margin: 0 0 var(--space-m); line-height: 1.4; font-size: 0.95rem; cursor: pointer; }
+.gate-row input { flex: 0 0 auto; width: 1.4rem; height: 1.4rem; margin-top: 0.1rem; accent-color: var(--accent-strong); }
+.gate-card .btn { width: 100%; margin: var(--space-s) 0; }
+.gate-card .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
 .page-footer { margin-top: calc(var(--space-l) * 1.5); color: var(--ink-soft); font-size: 0.85rem; line-height: 1.5; }
 .page-footer p { margin: 0 0 var(--space-s); }

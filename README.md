@@ -17,7 +17,11 @@ line under the step, linking to the full wording on the Terms page (`terms.html`
 ## Privacy
 
 It runs entirely in the browser, with no server. Nothing is sent anywhere. There are no
-accounts, cookies or analytics. Nothing is kept unless you choose to keep a log file on
+accounts, cookies or analytics. The first visit asks you to tick boxes agreeing to the
+Terms (18 or older, not therapy, personal reflection only); one note ("agreed to terms
+version X") is kept in local storage so it does not ask again. Change `TERMS_VERSION` in
+`src/consent.js` whenever `terms.html` changes in a way people must agree to again.
+Nothing else is kept unless you choose to keep a log file on
 your own device (see "The log" below).
 
 ## The log (optional)
