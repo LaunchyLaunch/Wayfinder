@@ -40,32 +40,56 @@ const WayfinderLogStore = (function () {
     return { saved: !unsavedChanges };
   }
 
+  // Opens the device's file picker (iPhone, Android, Safari, Firefox).
+  // Two things here exist because of real phone behavior:
+  //  - No "accept" filter. Android labels a saved .csv with a type ("text/comma-separated-values")
+  //    that a "text/csv" filter does not match, so the picker greys the file out and tapping it does
+  //    nothing. The file is checked after it is read instead (see checkLooksLikeLog).
+  //  - The input is attached to the page while the picker is open. A loose input can be thrown away by
+  //    the browser before the person picks, and then the pick is never reported.
   function pickFileWithInput() {
     return new Promise(function (resolve, reject) {
       const input = document.createElement('input');
       input.type = 'file';
-      input.accept = '.csv,.txt,text/csv,text/plain';
+      input.hidden = true;
+      function finish() { input.remove(); }
       input.addEventListener('change', function () {
-        if (input.files.length === 0) { resolve(null); return; }
-        input.files[0].text().then(resolve, reject);
+        const file = input.files.length > 0 ? input.files[0] : null;
+        finish();
+        if (file === null) { resolve(null); return; }
+        file.text().then(resolve, reject);
       });
+      input.addEventListener('cancel', function () { finish(); resolve(null); });
+      document.body.appendChild(input);
       input.click();
     });
+  }
+
+  // A file can now be anything, so say so plainly if it is not a Wayfinder log. An empty file is fine
+  // (a new log); a file with content but not one entry is not.
+  function checkLooksLikeLog(text, parsedEntries) {
+    if (parsedEntries.length === 0 && text.replace(/\s/g, '') !== '' && !/^\s*when\s*,\s*words\s*$/i.test(text.trim())) {
+      throw new Error('that file is not a Wayfinder log (it should start with "when,words")');
+    }
   }
 
   // Reads a log the person already has and merges it with anything added this visit.
   async function openLog() {
     let text;
+    let pickedHandle = null;
     if (canLinkFile) {
       const picked = await window.showOpenFilePicker({ types: FILE_TYPES });
-      const handle = picked[0];
-      text = await (await handle.getFile()).text();
-      linkedHandle = handle;
+      pickedHandle = picked[0];
+      text = await (await pickedHandle.getFile()).text();
     } else {
       text = await pickFileWithInput();
       if (text === null) { return { cancelled: true }; }
     }
-    mergeIn(WayfinderLog.parseLog(text));
+    const parsed = WayfinderLog.parseLog(text);
+    checkLooksLikeLog(text, parsed);
+    // Link the file only after it passed the check, so a wrong file can never be written over later.
+    if (pickedHandle) { linkedHandle = pickedHandle; }
+    mergeIn(parsed);
     // If this visit already had entries the file lacks, write the merged copy back.
     if (linkedHandle && unsavedChanges) { await writeLinkedFile(); }
     return { cancelled: false };

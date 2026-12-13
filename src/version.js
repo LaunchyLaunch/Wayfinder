@@ -4,7 +4,7 @@
 // people should get (any change to a file listed in sw.js, or to sw.js itself). It does two jobs:
 //   - sw.js reads it (importScripts) to name its cache, so a new version replaces the old cache;
 //   - the page footer shows it, so anyone can say which version they are looking at.
-var WAYFINDER_VERSION = 14;
+var WAYFINDER_VERSION = 15;
 
 if (typeof document !== 'undefined') {
   const label = document.getElementById('build-version');
