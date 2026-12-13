@@ -29,9 +29,9 @@
   /* One spacing scale for the whole page, so every row sits the same distance from the
      next. Before this, rows used a mix of rem, % and vmin, which felt crowded and uneven.
      --gap (between cards and buttons) grows a little with the screen width, within limits. */
-  --space-s: 0.5rem;        /* tight: label to its title, title to its hint */
-  --space-m: 1rem;          /* related blocks */
-  --space-l: 1.75rem;       /* sections: header, notice, the step, the footer */
+  --space-s: 0.75rem;       /* tight: label to its title, title to its hint */
+  --space-m: 1.5rem;        /* related blocks */
+  --space-l: 2.5rem;        /* sections: header, notice, the step, the footer */
   --gap: clamp(0.7rem, 2.4vw, 1rem);
   --radius: 1rem;
 }
@@ -85,21 +85,21 @@ body {
   color: var(--ink);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .page {
   width: 100%;
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: 4% 4% 6%;
+  padding: 6% 4% 8%;
 }
 
 /* Wraps so large text never pushes "My log" off the screen. */
 /* The header owns the space below it, so it can never touch whatever comes next (the progress bar). */
-.page-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--gap); margin-bottom: var(--space-l); }
+.page-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-m) var(--gap); margin-bottom: var(--space-l); }
 .page-header > div { flex: 1 1 10rem; min-width: 0; }
-.brand { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 3%; }
+.brand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) 3%; }
 .brand > div { flex: 1 1 8rem; min-width: 0; }
 .brand-mark { flex: 0 0 auto; width: clamp(3rem, 14%, 4.5rem); height: auto; filter: drop-shadow(0 0.15rem 0.35rem var(--shadow)); }
 .page-header h1 {
@@ -121,7 +121,7 @@ body {
 
 /* --- My log screen --- */
 .card {
-  margin: 1rem 0;
+  margin: var(--space-m) 0;
   padding: 3% 3% 2%;
   background: var(--card);
   border: 0.0625rem solid var(--line);
@@ -143,7 +143,7 @@ body {
 .linked, .unsaved { padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-size: 0.9rem; }
 .linked { background: var(--good-bg); }
 .unsaved { background: var(--notice-bg); }
-.tagline { margin: 0.25rem 0 0; color: var(--ink-soft); }
+.tagline { margin: 0.5rem 0 0; color: var(--ink-soft); }
 
 /* Always visible, but quiet: a slim, small-type strip with a thin amber hairline and a
    small amber dot, so it reads as a note and not as a banner. */
@@ -191,7 +191,7 @@ body {
 .hint { margin: 0 0 var(--space-s); color: var(--ink-soft); font-size: 0.95rem; line-height: 1.5; }
 
 /* The words picked so far, as small pills tinted with their own colors. */
-.path { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.4rem; margin: 0 0 0.6rem; font-size: 0.9rem; color: var(--ink-soft); }
+.path { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.4rem; margin: 0 0 var(--space-m); font-size: 0.9rem; color: var(--ink-soft); }
 .path-label { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; margin-right: 0.15rem; }
 .path-arrow { color: var(--ink-soft); font-weight: 700; }
 .path-pill {
@@ -329,8 +329,10 @@ body {
 /* The privacy page: plain reading text, a comfortable line length. */
 .prose { max-width: 42rem; overflow-wrap: anywhere; }
 .prose a { color: var(--accent); }
-.prose h2 { margin: 1.6rem 0 0.4rem; font-size: 1.2rem; }
-.prose li { margin: 0.35rem 0; }
+.prose { line-height: 1.7; }
+.prose h2 { margin: 2.4rem 0 0.6rem; font-size: 1.2rem; }
+.prose p { margin: 0 0 var(--space-m); }
+.prose li { margin: 0.6rem 0; }
 .prose .lead { font-size: 1.1rem; }
 .plain-title { margin: 0.5rem 0 0; font-size: 2rem; }
 
