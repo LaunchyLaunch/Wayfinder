@@ -95,24 +95,27 @@ body {
   padding: 6% 4% 8%;
 }
 
-/* The header is a small grid: the title (mark + name) on the left and the Install button in the
-   top right corner on the same row; the tagline below; then Theme and My log; then the install
-   steps if there are any. It owns the space below it, so it never touches the progress bar. */
+/* The header is a small grid. Top row: Theme in the left corner, Install in the right corner.
+   Below, centered: the mark and name, the tagline, then My log, then the install steps if any.
+   It owns the space below it, so it never touches the progress bar. */
 .page-header {
   --title-size: clamp(1rem, 7vw, 2.3rem); /* shrinks with the screen so a big text setting never splits the word */
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-areas: "title install" "tagline tagline" "actions actions" "help help";
+  grid-template-areas: "theme install" "title title" "tagline tagline" "log log" "help help";
   align-items: center;
+  justify-items: center;
   gap: var(--space-m) var(--gap);
   margin-bottom: var(--space-l);
 }
 /* The mark and the title share one row and are centered on each other. The mark is sized from
    the title, so the two always match. */
-.brand-title { grid-area: title; display: flex; align-items: center; gap: calc(var(--title-size) * 0.4); min-width: 0; }
+.brand-title { grid-area: title; display: flex; align-items: center; justify-content: center; gap: calc(var(--title-size) * 0.4); min-width: 0; margin-top: var(--space-s); }
 .brand-mark { flex: 0 0 auto; width: calc(var(--title-size) * 1.25); height: auto; filter: drop-shadow(0 0.15rem 0.35rem var(--shadow)); }
-.page-header .tagline { grid-area: tagline; margin: 0; }
+.page-header .tagline { grid-area: tagline; margin: 0; text-align: center; }
+.theme-corner { grid-area: theme; justify-self: start; }
 .install-corner { grid-area: install; justify-self: end; }
+.log-button { grid-area: log; }
 .page-header h1 {
   margin: 0;
   font-size: var(--title-size);
@@ -126,7 +129,6 @@ body {
   color: transparent;
 }
 .brand-hub { fill: var(--paper); }
-.page-header > .header-actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: var(--gap); }
 .page-header .btn-small { flex: 0 0 auto; min-height: var(--touch-floor); padding: 0.25rem 1.4rem; border-radius: 2rem; }
 /* The corner button is a little narrower so the title keeps its room on a small screen. */
 .page-header .install-corner { padding: 0.25rem 0.9rem; font-size: 0.9rem; }
@@ -370,7 +372,7 @@ body {
 .gate-card .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* The install steps (shown on iPhone and other browsers) take a full row under the header buttons. */
-.install-help { grid-area: help; margin: 0; }
+.install-help { grid-area: help; margin: 0; text-align: center; }
 .install-help:empty { display: none; }
 
 .page-footer { margin-top: calc(var(--space-l) * 1.5); color: var(--ink-soft); font-size: 0.85rem; line-height: 1.5; }
