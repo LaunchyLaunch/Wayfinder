@@ -357,5 +357,12 @@ body {
 .gate-card .btn { width: 100%; margin: var(--space-s) 0; }
 .gate-card .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
+/* The install button: a share of the width, centered, with a cap on large screens. Its steps
+   (on iPhone and others) appear right under it. */
+.install-row { margin-top: var(--space-l); text-align: center; }
+.install-row .btn { flex: none; width: 60%; max-width: 20rem; }
+.install-row .hint { margin: var(--space-s) 0 0; }
+.install-row .hint:empty { display: none; }
+
 .page-footer { margin-top: calc(var(--space-l) * 1.5); color: var(--ink-soft); font-size: 0.85rem; line-height: 1.5; }
 .page-footer p { margin: 0 0 var(--space-s); }

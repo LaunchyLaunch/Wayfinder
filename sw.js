@@ -3,7 +3,7 @@
 // Offline support. Caches only Wayfinder's own files, so the page opens with no connection.
 // It stores no one's words and sends nothing anywhere: it only copies this site's own files.
 // Bump VERSION whenever the SHELL list changes, so old copies are dropped.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'wayfinder-' + VERSION;
 const SHELL = [
   './',
@@ -26,6 +26,7 @@ const SHELL = [
   'src/logview.js',
   'src/app.js',
   'src/offline.js',
+  'src/install.js',
   'icons/icon.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',

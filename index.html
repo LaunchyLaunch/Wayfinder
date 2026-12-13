@@ -35,6 +35,12 @@
 
     <section id="stage" class="stage" aria-live="polite"></section>
 
+    <!-- Shown by src/install.js unless the app is already installed. -->
+    <div class="install-row">
+      <button id="install-button" class="btn" type="button" hidden>Install on your phone</button>
+      <p id="install-help" class="hint" role="status"></p>
+    </div>
+
     <!-- The not-therapy notice stays visible on every screen (project decision, 2026-12-12).
          Moved from the top to just under the step, 2026-12-13, with the full wording on terms.html. -->
     <aside class="notice" role="note" aria-label="About this tool">
@@ -65,5 +71,6 @@
   <script src="src/logview.js"></script>
   <script src="src/app.js"></script>
   <script src="src/offline.js"></script>
+  <script src="src/install.js"></script>
 </body>
 </html>
