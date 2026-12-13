@@ -99,13 +99,16 @@ body {
 /* The header owns the space below it, so it can never touch whatever comes next (the progress bar). */
 .page-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-m) var(--gap); margin-bottom: var(--space-l); }
 .page-header > div { flex: 1 1 10rem; min-width: 0; }
-.brand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) 3%; }
-.brand > div { flex: 1 1 8rem; min-width: 0; }
-.brand-mark { flex: 0 0 auto; width: clamp(3rem, 14%, 4.5rem); height: auto; filter: drop-shadow(0 0.15rem 0.35rem var(--shadow)); }
+.page-header { --title-size: clamp(1rem, 8vw, 2.3rem); } /* shrinks with the screen so a big text setting never splits the word */
+/* The mark and the title share one row and are centered on each other; the tagline sits below
+   across the full width. The mark is sized from the title, so the two always match. */
+.brand { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: calc(var(--title-size) * 0.4); row-gap: var(--space-s); }
+.brand > div { display: contents; }
+.brand-mark { width: calc(var(--title-size) * 1.25); height: auto; filter: drop-shadow(0 0.15rem 0.35rem var(--shadow)); }
+.brand .tagline { grid-column: 1 / -1; margin: 0; }
 .page-header h1 {
   margin: 0;
-  /* Shrinks with the screen so a big text setting never splits the word. */
-  font-size: clamp(1rem, 8vw, 2.3rem);
+  font-size: var(--title-size);
   font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1.1;

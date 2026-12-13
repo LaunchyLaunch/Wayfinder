@@ -3,7 +3,7 @@
 // Offline support. Caches only Wayfinder's own files, so the page opens with no connection.
 // It stores no one's words and sends nothing anywhere: it only copies this site's own files.
 // Bump VERSION whenever the SHELL list changes, so old copies are dropped.
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = 'wayfinder-' + VERSION;
 const SHELL = [
   './',
@@ -35,10 +35,19 @@ const SHELL = [
 ];
 
 self.addEventListener('install', function (event) {
-  // 'reload' skips the browser's HTTP cache, which may still hold older files.
+  // 'reload' skips the browser's HTTP cache, which may still hold older files. Each file is
+  // stored as a clean copy (see cleanCopy), so a page that Cloudflare redirects is not kept
+  // in a form the browser would refuse to show later.
   event.waitUntil(
     caches.open(CACHE)
-      .then(function (cache) { return cache.addAll(SHELL.map(function (url) { return new Request(url, { cache: 'reload' }); })); })
+      .then(function (cache) {
+        return Promise.all(SHELL.map(function (url) {
+          return fetchClean(new Request(url, { cache: 'reload' })).then(function (response) {
+            if (!response.ok) { throw new Error('Could not cache ' + url); }
+            return cache.put(url, response);
+          });
+        }));
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -68,16 +77,17 @@ function cleanCopy(response) {
   });
 }
 
+// Cloudflare answers "terms.html" with a redirect to "/terms". A browser refuses to show a page
+// when the helper hands it a response that came through a redirect (it shows an error page),
+// so every response is passed on, and cached, as a clean copy of the same content.
+function fetchClean(request) {
+  return fetch(request).then(function (response) { return response.redirected ? cleanCopy(response) : response; });
+}
+
 function networkFirst(request, cacheKey) {
   return caches.open(CACHE).then(function (cache) {
     // A slow connection should not make the page wait: after 4 s, use the saved copy.
-    return fetch(request.mode === 'navigate' ? request.url : request, { cache: 'no-cache', signal: AbortSignal.timeout(4000) })
-      .then(function (response) {
-        // Cloudflare answers "terms.html" with a redirect to "/terms". A browser refuses to show a
-        // page when the helper hands it a response that came through a redirect (it shows an error
-        // page), so pass on a clean copy of the same content instead.
-        return response.redirected ? cleanCopy(response) : response;
-      })
+    return fetchClean(new Request(request.mode === 'navigate' ? request.url : request, { cache: 'no-cache', signal: AbortSignal.timeout(4000) }))
       .then(function (response) {
         if (response.ok) { cache.put(cacheKey, response.clone()); }
         return response;
