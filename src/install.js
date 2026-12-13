@@ -31,9 +31,9 @@ const WayfinderInstall = (function () {
       title: 'Install on Android',
       steps: [
         'Open your browser’s menu (the three dots, ⋮).',
-        'Tap “Install app” or “Install and create shortcut”. (Older versions of Chrome call it “Add to Home screen”.)',
+        'Tap “Install app” or “Add to Home screen”.',
         'Tap “Install” or “Add” to confirm. Wayfinder appears with your other apps.',
-        'Do not see any of those? Wayfinder may already be installed: look for its icon among your apps, and open it from there.',
+        'Do not see either one? Wayfinder may already be installed: look for its icon among your apps, and open it from there.',
       ],
     },
     computer: {
