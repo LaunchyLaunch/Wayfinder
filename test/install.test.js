@@ -19,7 +19,7 @@ assert.strictEqual(Install.deviceKind(WINDOWS, 'Win32', 0), 'computer');
 
 assert.ok(/Share/.test(Install.stepsFor('ios')), 'iPhone steps mention Share');
 assert.ok(/menu/.test(Install.stepsFor('android')));
-assert.strictEqual(Install.labelFor('ios'), 'Install on your phone');
-assert.strictEqual(Install.labelFor('computer'), 'Install as an app');
+assert.strictEqual(Install.labelFor('ios'), 'Install app');
+assert.strictEqual(Install.labelFor('computer'), 'Install app');
 
 console.log('ok: install button checks passed');

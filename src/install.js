@@ -26,8 +26,9 @@ const WayfinderInstall = (function () {
     return OTHER_STEPS;
   }
 
-  function labelFor(kind) {
-    return kind === 'computer' ? 'Install as an app' : 'Install on your phone';
+  // Short, because it shares the header row with the Theme and My log buttons.
+  function labelFor() {
+    return 'Install app';
   }
 
   function start() {

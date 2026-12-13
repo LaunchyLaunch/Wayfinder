@@ -30,16 +30,13 @@
       <div class="header-actions">
         <button id="theme-toggle" class="btn btn-small" type="button" aria-label="Color theme"></button>
         <button id="log-toggle" class="btn btn-small" type="button">My log</button>
+        <!-- Shown by src/install.js unless the app is already installed. -->
+        <button id="install-button" class="btn btn-small" type="button" hidden>Install app</button>
       </div>
+      <p id="install-help" class="hint install-help" role="status"></p>
     </header>
 
     <section id="stage" class="stage" aria-live="polite"></section>
-
-    <!-- Shown by src/install.js unless the app is already installed. -->
-    <div class="install-row">
-      <button id="install-button" class="btn" type="button" hidden>Install on your phone</button>
-      <p id="install-help" class="hint" role="status"></p>
-    </div>
 
     <!-- The not-therapy notice stays visible on every screen (project decision, 2026-12-12).
          Moved from the top to just under the step, 2026-12-13, with the full wording on terms.html. -->
