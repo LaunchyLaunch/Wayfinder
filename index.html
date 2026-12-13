@@ -16,22 +16,20 @@
 <body>
   <main class="page">
     <header class="page-header">
-      <div class="brand">
+      <div class="brand-title">
         <!-- The mark: eight petals in the eight core colors, like a compass rose. Decorative only. -->
         <svg class="brand-mark" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">
           <g id="brand-petals"></g>
           <circle class="brand-hub" r="7"></circle>
         </svg>
-        <div>
-          <h1>Wayfinder</h1>
-          <p class="tagline">Find the words for what you feel. Pick one feeling or a mix.</p>
-        </div>
+        <h1>Wayfinder</h1>
       </div>
+      <!-- Top right corner. Shown by src/install.js unless the app is already installed. -->
+      <button id="install-button" class="btn btn-small install-corner" type="button" hidden>Install app</button>
+      <p class="tagline">Find the words for what you feel. Pick one feeling or a mix.</p>
       <div class="header-actions">
         <button id="theme-toggle" class="btn btn-small" type="button" aria-label="Color theme"></button>
         <button id="log-toggle" class="btn btn-small" type="button">My log</button>
-        <!-- Shown by src/install.js unless the app is already installed. -->
-        <button id="install-button" class="btn btn-small" type="button" hidden>Install app</button>
       </div>
       <p id="install-help" class="hint install-help" role="status"></p>
     </header>
