@@ -96,13 +96,14 @@ body {
 }
 
 /* The header is a small grid. Top row: Theme in the left corner, Install in the right corner.
-   Below, centered: the mark and name, the tagline, then My log, then the install steps if any.
-   It owns the space below it, so it never touches the progress bar. */
+   Below, centered: the mark and name, the tagline, then My log.
+   The space between the top row and the title equals the space between My log and the progress
+   bar (both --space-l), so the header is framed evenly. */
 .page-header {
-  --title-size: clamp(1rem, 7vw, 2.3rem); /* shrinks with the screen so a big text setting never splits the word */
+  --title-size: clamp(1.25rem, 8.75vw, 2.875rem); /* shrinks with the screen so a big text setting never splits the word */
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-areas: "theme install" "title title" "tagline tagline" "log log" "help help";
+  grid-template-areas: "theme install" "title title" "tagline tagline" "log log";
   align-items: center;
   justify-items: center;
   gap: var(--space-m) var(--gap);
@@ -110,7 +111,7 @@ body {
 }
 /* The mark and the title share one row and are centered on each other. The mark is sized from
    the title, so the two always match. */
-.brand-title { grid-area: title; display: flex; align-items: center; justify-content: center; gap: calc(var(--title-size) * 0.4); min-width: 0; margin-top: var(--space-s); }
+.brand-title { grid-area: title; display: flex; align-items: center; justify-content: center; gap: calc(var(--title-size) * 0.4); min-width: 0; margin-top: calc(var(--space-l) - var(--space-m)); }
 .brand-mark { flex: 0 0 auto; width: calc(var(--title-size) * 1.25); height: auto; filter: drop-shadow(0 0.15rem 0.35rem var(--shadow)); }
 .page-header .tagline { grid-area: tagline; margin: 0; text-align: center; }
 .theme-corner { grid-area: theme; justify-self: start; }
@@ -371,9 +372,9 @@ body {
 .gate-card .btn { width: 100%; margin: var(--space-s) 0; }
 .gate-card .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-/* The install steps (shown on iPhone and other browsers) take a full row under the header buttons. */
-.install-help { grid-area: help; margin: 0; text-align: center; }
-.install-help:empty { display: none; }
+/* The install steps card reuses the agreement card; this is just its numbered list. */
+.install-steps { margin: 0 0 var(--space-m); padding-left: 1.4rem; line-height: 1.6; }
+.install-steps li { margin: 0 0 var(--space-s); }
 
 .page-footer { margin-top: calc(var(--space-l) * 1.5); color: var(--ink-soft); font-size: 0.85rem; line-height: 1.5; }
 .page-footer p { margin: 0 0 var(--space-s); }
