@@ -205,14 +205,21 @@ body {
   font-weight: 600;
 }
 
-/* Chips share the row: as many columns as fit, each at least ~28% of the width. */
+/* Chips share the row in equal shares: three across, two on a narrow screen. A last row with
+   fewer chips (8 feelings is 3 + 3 + 2) is centered, not pushed to the left. A plain grid
+   cannot center a short last row, so this is a wrapping flex row with a fixed share per chip. */
 .chip-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(clamp(7rem, 28%, 14rem), 1fr));
+  --columns: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--gap);
   margin: var(--space-m) 0 var(--space-l);
 }
-.chip-grid-result { grid-template-columns: repeat(auto-fit, minmax(clamp(9rem, 40%, 18rem), 1fr)); }
+.chip-grid > * { flex: 0 0 calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns)); min-width: 0; }
+@media (max-width: 30rem) { .chip-grid { --columns: 2; } }
+/* The result words are fewer and wider: two across. */
+.chip-grid-result { --columns: 2; }
 
 /* Each chip is tinted from its own cores (--c1..--c3 are set by app.js). The plain
    background comes first as a fallback for browsers without color-mix. */
