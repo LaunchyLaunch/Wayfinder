@@ -82,7 +82,7 @@ body {
    and name, the tagline, then My log. The space between the top row and the title equals the
    space between My log and the progress bar (both --space-l), so the header is framed evenly. */
 .page-header {
-  --title-size: clamp(1.25rem, 8.75vw, 2.875rem); /* shrinks with the screen so a big text setting never splits the word */
+  --title-size: clamp(1.5rem, 10.5vw, 3.45rem); /* shrinks with the screen so a big text setting never splits the word */
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-areas: ". install" "title title" "tagline tagline" "log log";
