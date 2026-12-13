@@ -2,9 +2,10 @@
 // Copyright (c) 2026 Launch Machine, LLC
 // Offline support. Caches only Wayfinder's own files, so the page opens with no connection.
 // It stores no one's words and sends nothing anywhere: it only copies this site's own files.
-// Bump VERSION whenever the SHELL list changes, so old copies are dropped.
-const VERSION = 'v7';
-const CACHE = 'wayfinder-' + VERSION;
+// The version number comes from src/version.js (also shown in the page footer). Raise it there
+// whenever the SHELL list or any file in it changes, so old copies are dropped.
+importScripts('src/version.js');
+const CACHE = 'wayfinder-v' + WAYFINDER_VERSION;
 const SHELL = [
   './',
   'index.html',
@@ -25,6 +26,8 @@ const SHELL = [
   'src/logfile.js',
   'src/logview.js',
   'src/app.js',
+  'src/fit.js',
+  'src/version.js',
   'src/offline.js',
   'src/install.js',
   'icons/icon.svg',

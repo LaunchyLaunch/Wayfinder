@@ -264,7 +264,8 @@ body {
   font-weight: 800;
 }
 .chip-stripe { display: block; height: 0.6rem; }
-.chip-word { padding: 0.5rem 0.5rem 0; font-size: 1.15rem; font-weight: 650; overflow-wrap: anywhere; }
+/* Words wrap only between words; src/fit.js shrinks the text so the longest word fits the card. */
+.chip-word { padding: 0.5rem 0.5rem 0; font-size: 1.15rem; font-weight: 650; overflow-wrap: normal; hyphens: none; }
 .chip-caption { padding: 0 0.5rem; color: var(--ink-soft); font-size: 0.8rem; }
 /* The eight first-page feelings are the big choices: a roomier, bolder card. */
 .chip-core { padding-bottom: 1rem; }
@@ -360,3 +361,4 @@ body {
 /* Continue button, the note, and the footer are each --space-l apart, so the bottom reads evenly. */
 .page-footer { margin-top: var(--space-l); color: var(--ink-soft); font-size: 0.85rem; line-height: 1.5; }
 .page-footer p { margin: 0 0 var(--space-s); }
+.page-footer .version { margin-top: var(--space-m); text-align: center; font-size: 0.75rem; letter-spacing: 0.04em; }
