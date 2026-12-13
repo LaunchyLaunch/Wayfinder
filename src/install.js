@@ -47,6 +47,8 @@ const WayfinderInstall = (function () {
     window.addEventListener('beforeinstallprompt', function (event) {
       event.preventDefault();
       offer = event;
+      // A marker for checking the page: "yes" means a tap installs directly instead of showing steps.
+      button.dataset.promptReady = 'yes';
     });
     window.addEventListener('appinstalled', function () {
       offer = null;
