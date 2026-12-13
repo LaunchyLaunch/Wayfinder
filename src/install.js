@@ -52,7 +52,15 @@ const WayfinderInstall = (function () {
 
   // Draws the steps card over the page. Closing it (button, Escape, or a tap outside the card)
   // gives the page back, with focus on the Install button again.
-  function showCard(kind, returnFocusTo) {
+  // One plain line of facts about this device and page, so a person (and I) can see why the browser
+  // is not installing it, without guessing. Nothing here is sent anywhere.
+  function factsLine(facts) {
+    const yesNo = function (value) { return value ? 'yes' : 'no'; };
+    return 'Details: secure page ' + yesNo(facts.secure) + ' · offline helper running ' + yesNo(facts.helperRunning)
+      + ' · opened from home screen ' + yesNo(facts.installed) + ' · browser offered install ' + yesNo(facts.promptOffered);
+  }
+
+  function showCard(kind, returnFocusTo, facts) {
     const dom = WayfinderDom;
     const card = cardFor(kind);
     const page = document.querySelector('main.page');
@@ -74,6 +82,7 @@ const WayfinderInstall = (function () {
     box.appendChild(list);
     box.appendChild(dom.element('p', 'hint',
       'Installing is optional. Wayfinder works the same in the browser, and nothing is sent anywhere.'));
+    if (facts) { box.appendChild(dom.element('p', 'hint install-details', factsLine(facts))); }
 
     function close() {
       document.removeEventListener('keydown', onKey);
@@ -99,11 +108,13 @@ const WayfinderInstall = (function () {
 
     const kind = deviceKind(navigator.userAgent, navigator.platform, navigator.maxTouchPoints);
     let offer = null; // the browser's own install prompt, when it gives us one
+    let everOffered = false; // true once the browser has offered the prompt on this page
     button.hidden = false;
 
     window.addEventListener('beforeinstallprompt', function (event) {
       event.preventDefault();
       offer = event;
+      everOffered = true;
       // A marker for checking the page: "yes" means a tap installs directly instead of opening the card.
       button.dataset.promptReady = 'yes';
     });
@@ -119,7 +130,12 @@ const WayfinderInstall = (function () {
         shown.prompt();
         return;
       }
-      showCard(kind, button);
+      showCard(kind, button, {
+        secure: window.isSecureContext === true,
+        helperRunning: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
+        installed: installed,
+        promptOffered: everOffered,
+      });
     });
   }
 
