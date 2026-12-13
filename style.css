@@ -147,7 +147,7 @@ body {
 /* Always visible, but quiet: a slim, small-type strip with a thin amber hairline and a
    small amber dot, so it reads as a note and not as a banner. */
 .notice {
-  margin: var(--space-m) 0 var(--space-l);
+  margin: var(--space-l) 0 0;
   padding: 0.45rem 0.8rem 0.45rem 1.6rem;
   position: relative;
   background: color-mix(in srgb, var(--notice-bg) 55%, transparent);
@@ -168,6 +168,9 @@ body {
   background: var(--notice-line);
 }
 .notice strong { color: var(--ink); }
+.notice a { color: var(--accent); }
+/* On the reading pages the note sits between paragraphs, so it gets room on both sides. */
+.prose .notice { margin: var(--space-m) 0; }
 
 .stage { margin-top: 0; }
 

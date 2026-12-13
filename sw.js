@@ -3,13 +3,14 @@
 // Offline support. Caches only Wayfinder's own files, so the page opens with no connection.
 // It stores no one's words and sends nothing anywhere: it only copies this site's own files.
 // Bump VERSION whenever the SHELL list changes, so old copies are dropped.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'wayfinder-' + VERSION;
 const SHELL = [
   './',
   'index.html',
   'privacy.html',
   'help.html',
+  'terms.html',
   'style.css',
   'manifest.webmanifest',
   'data/feelings.js',

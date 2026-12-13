@@ -11,7 +11,8 @@ take you from broad core feelings to precise words. You can stop at any step.
 Wayfinder is a tool for personal reflection, or to use alongside therapy with a
 professional. It does not diagnose, treat or replace professional care. In the US, if
 you are in crisis, call or text 988. This notice is shown on every screen of the page
-and must stay there in any copy or fork that keeps the Wayfinder name.
+and must stay there in any copy or fork that keeps the Wayfinder name. It sits as a thin
+line under the step, linking to the full wording on the Terms page (`terms.html`).
 
 ## Privacy
 
